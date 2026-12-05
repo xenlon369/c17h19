@@ -1,0 +1,1256 @@
+<!doctype html>
+<html lang="ja" class="locked">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>C17H19 — 入口</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+    </style>
+    <style>
+      :root{
+        --bg:#000000;
+        --panel:#060607;
+        --ink:#f2f2ee;
+        --dim:#9a9aa2;
+        --faint:#55555e;
+        --line:#232329;
+        --blue:#3d8bff;
+        --blue-deep:#1c5fd0;
+        --purple:#a678ff;
+        --red:#a32633;
+        --serif:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",serif;
+        --sans:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",sans-serif;
+      }
+      html{ scroll-behavior:smooth; }
+      html.locked{ overflow:hidden; }
+      html.locked body{ overflow:hidden; height:100dvh; }
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:var(--sans); -webkit-tap-highlight-color:transparent;
+        overflow-x:hidden;
+      }
+      h1,h2,h3,p,ul,ol,figure,blockquote{ margin:0; }
+      ul,ol{ padding:0; list-style:none; }
+      button{ font-family:inherit; cursor:pointer; }
+      ::selection{ background:var(--blue-deep); color:#fff; }
+
+      /* ---------- fixed fixtures ---------- */
+      #exitBtn{
+        position:fixed; top:calc(env(safe-area-inset-top,0px) + 10px); right:14px; z-index:40;
+        background:none; border:none; color:var(--faint); font-size:13px; letter-spacing:.35em;
+        padding:10px 6px 10px 14px; min-height:44px;
+        transition:color .4s ease;
+      }
+      #exitBtn:hover,#exitBtn:focus-visible{ color:var(--ink); }
+      #keyBtn{
+        position:fixed; right:16px; bottom:calc(env(safe-area-inset-bottom,0px) + 16px); z-index:40;
+        width:52px; height:52px; border-radius:50%;
+        background:rgba(10,12,18,.72); border:1px solid rgba(61,139,255,.4);
+        display:flex; align-items:center; justify-content:center;
+        backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
+        transition:border-color .4s ease, background .4s ease;
+      }
+      #keyBtn:hover,#keyBtn:focus-visible{ border-color:var(--blue); background:rgba(16,24,44,.85); }
+      #keyBtn svg{ display:block; filter:drop-shadow(0 0 5px rgba(61,139,255,.65)); }
+
+      /* ---------- overlays ---------- */
+      .overlay{
+        position:fixed; inset:0; z-index:60; background:rgba(0,0,0,.94);
+        display:none; align-items:center; justify-content:center;
+        padding:24px 20px calc(env(safe-area-inset-bottom,0px) + 24px);
+      }
+      .overlay.open{ display:flex; animation:overlayIn .6s ease both; }
+      @keyframes overlayIn{ from{ opacity:0; } to{ opacity:1; } }
+      #guideOverlay{ z-index:70; }
+      .sheet{ width:100%; max-width:430px; }
+      .sheet .layer-name{
+        font-size:11px; letter-spacing:.5em; color:var(--faint); margin-bottom:26px;
+      }
+      .sheet .guide-plain{
+        font-family:var(--serif); font-size:19px; line-height:2.05; color:var(--ink);
+      }
+      .sheet .guide-sense{
+        font-family:var(--serif); font-size:14.5px; line-height:2; color:var(--dim);
+        margin-top:18px;
+      }
+      .plain-toggle{
+        display:flex; align-items:center; gap:12px; margin-top:36px; padding:12px 2px;
+        border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+        font-size:13px; color:var(--dim); cursor:pointer; min-height:48px;
+      }
+      .plain-toggle input{ width:20px; height:20px; accent-color:var(--blue); flex:none; }
+      .sheet-actions{ display:flex; gap:12px; margin-top:30px; }
+      .btn{
+        flex:1; min-height:50px; background:none; border:1px solid var(--line);
+        color:var(--ink); font-size:14px; letter-spacing:.25em; padding:12px 8px;
+        transition:border-color .4s ease, color .4s ease;
+      }
+      .btn:hover,.btn:focus-visible{ border-color:var(--dim); }
+      .btn.primary{ border-color:rgba(61,139,255,.55); color:#cfe4ff; }
+      .btn.primary:hover,.btn.primary:focus-visible{ border-color:var(--blue); }
+
+      /* exit plate */
+      .plate{ text-align:center; }
+      .plate-card{
+        border:1px solid var(--line); background:var(--panel);
+        padding:52px 30px 46px; max-width:400px; margin:0 auto;
+      }
+      .dots{ display:flex; justify-content:center; gap:11px; }
+      .dots i{
+        width:9px; height:9px; border-radius:50%; background:#2b2b33; display:block;
+      }
+      .dots i.blue{ background:var(--blue); box-shadow:0 0 10px rgba(61,139,255,.9), 0 0 26px rgba(61,139,255,.4); }
+      .plate .sigil{ font-size:34px; color:var(--ink); margin-top:34px; font-family:var(--serif); }
+      .plate .plate-line{
+        font-family:var(--serif); font-size:19px; line-height:2.1; margin-top:26px; min-height:2.1em;
+      }
+      .plate .plate-close{
+        font-family:var(--serif); font-size:13.5px; color:var(--dim); margin-top:30px; letter-spacing:.14em;
+      }
+      .plate .sheet-actions{ max-width:400px; margin-left:auto; margin-right:auto; }
+
+      /* ---------- shared layer scaffolding ---------- */
+      section.layer{ position:relative; }
+      .layer-tag{
+        position:absolute; top:calc(env(safe-area-inset-top,0px) + 18px); left:20px;
+        font-size:10.5px; letter-spacing:.45em; color:var(--faint); z-index:5;
+      }
+
+      /* ---------- LAYER 0 : GATE ---------- */
+      #layer0{
+        min-height:100svh; display:flex; flex-direction:column; align-items:center;
+        justify-content:center; padding:34px 0 90px;
+        background:radial-gradient(120% 70% at 50% 0%, #07070a 0%, #000 55%);
+      }
+      .cloth-wrap{ width:min(92vw,600px); }
+      #cloth{ display:block; width:100%; height:54svh; touch-action:none; }
+      .gate-hint{
+        margin-top:20px; font-family:var(--serif); font-size:13px; letter-spacing:.3em;
+        color:var(--faint); opacity:0; transition:opacity 1.4s ease; text-align:center;
+      }
+      .gate-hint.show{ opacity:1; }
+      .gate-reveal{
+        display:none; text-align:center; margin-top:24px;
+      }
+      .gate-reveal.show{ display:block; animation:revealIn 2.4s ease both; }
+      @keyframes revealIn{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+      .gate-reveal .sigil{ font-size:30px; font-family:var(--serif); color:var(--ink); }
+      .gate-reveal .gate-line{
+        font-family:var(--serif); font-size:clamp(17px,4.6vw,21px); letter-spacing:.12em;
+        margin-top:20px; color:var(--ink);
+      }
+      #descendBtn{
+        margin-top:28px; background:none; border:none; color:var(--dim);
+        font-size:12.5px; letter-spacing:.5em; padding:14px 22px 14px 30px; min-height:48px;
+        display:inline-flex; flex-direction:column; align-items:center; gap:8px;
+        transition:color .4s ease;
+      }
+      #descendBtn:hover,#descendBtn:focus-visible{ color:var(--ink); }
+      #descendBtn .chev{ font-size:15px; letter-spacing:0; animation:chevSink 3.2s ease-in-out infinite; }
+      @keyframes chevSink{ 0%,100%{ transform:translateY(0); opacity:.5;} 50%{ transform:translateY(5px); opacity:1;} }
+
+      /* ---------- LAYER 1 : CORRIDOR ---------- */
+      .frag{
+        min-height:100svh; scroll-snap-align:start; position:relative;
+        display:flex; flex-direction:column; align-items:center; justify-content:center;
+        padding:70px 24px; overflow:hidden;
+      }
+      .frag .cap{
+        font-family:var(--serif); font-size:clamp(16px,4.4vw,20px); line-height:2.1;
+        letter-spacing:.08em; text-align:center; max-width:520px;
+      }
+      .frag .cap-en{ font-family:var(--serif); font-style:italic; letter-spacing:.04em; }
+      .frag-deep{
+        margin-top:30px; font-family:var(--serif); font-size:14px; line-height:2.1;
+        color:var(--dim); text-align:center; max-width:460px; letter-spacing:.08em;
+        opacity:0; transform:translateY(10px);
+        transition:opacity 1.8s ease, transform 1.8s ease;
+      }
+      .frag.revealed .frag-deep{ opacity:.9; transform:none; }
+      #dissolve{ display:block; width:min(94vw,640px); height:56svh; }
+      .frag .seam{
+        font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+        font-size:clamp(17px,5vw,24px); letter-spacing:.28em; color:var(--ink); text-align:center;
+      }
+      .frag .law-line{
+        font-family:var(--serif); font-size:clamp(18px,5vw,24px); line-height:2.2;
+        letter-spacing:.1em; text-align:center; max-width:540px;
+      }
+      .frag .formula{
+        font-family:var(--serif); font-size:clamp(26px,8vw,40px); letter-spacing:.18em; text-align:center;
+      }
+      .plate-divider{ text-align:center; }
+      .plate-divider .sigil{ font-size:22px; font-family:var(--serif); margin-top:26px; color:var(--ink); }
+      html{ scroll-snap-type:y proximity; }
+
+      /* ---------- LAYER 2 : PRESENCE ---------- */
+      #layer2{ min-height:100svh; overflow:hidden; background:#000; }
+      .presence-figure{
+        position:absolute; left:50%; bottom:-9%; height:118%;
+        transform:translateX(-50%);
+        --rim:0;
+      }
+      .presence-figure svg{ height:100%; width:auto; display:block; overflow:visible; }
+      .rim-glow{ opacity:var(--rim); }
+      .root-dot{
+        position:absolute; z-index:6; width:48px; height:48px; margin:-24px 0 0 -24px;
+        background:none; border:none; border-radius:50%;
+        display:flex; align-items:center; justify-content:center;
+      }
+      .root-dot i{
+        width:7px; height:7px; border-radius:50%; background:rgba(242,242,238,.4);
+        display:block; transition:all .5s ease;
+        box-shadow:0 0 6px rgba(242,242,238,.25);
+      }
+      .root-dot:hover i,.root-dot:focus-visible i{ background:rgba(242,242,238,.85); }
+      .root-dot.active i{
+        background:var(--blue); box-shadow:0 0 12px rgba(61,139,255,.95), 0 0 30px rgba(61,139,255,.45);
+        width:9px; height:9px;
+      }
+      .root-panel{
+        position:absolute; left:0; right:0; bottom:calc(env(safe-area-inset-bottom,0px) + 86px);
+        z-index:7; text-align:center; padding:0 28px; pointer-events:none;
+      }
+      .root-panel .root-name{
+        font-size:15px; letter-spacing:.55em; padding-left:.55em; color:var(--ink);
+        opacity:0; transition:opacity .8s ease;
+      }
+      .root-panel .root-line{
+        font-family:var(--serif); font-size:16.5px; line-height:2.05; color:#d8d8d2;
+        margin-top:12px; opacity:0; transition:opacity .8s ease .1s; min-height:2em;
+      }
+      .root-panel.show .root-name,.root-panel.show .root-line{ opacity:1; }
+      .root-panel .root-idle{
+        font-family:var(--serif); font-size:12.5px; letter-spacing:.3em; color:var(--faint);
+        transition:opacity .8s ease;
+      }
+      .root-panel.show .root-idle{ opacity:0; }
+
+      /* ---------- LAYER 3 : PROOF WALL ---------- */
+      #layer3{ padding:110px 24px 130px; background:#000; }
+      .proof-inner{ max-width:560px; margin:0 auto; }
+      .loop-inscription{
+        display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px;
+        font-size:clamp(14px,4vw,18px); letter-spacing:.3em; color:var(--ink);
+        padding-bottom:44px; border-bottom:1px solid var(--line);
+      }
+      .loop-inscription .arr{ color:var(--faint); letter-spacing:0; }
+      .loop-inscription .again{ color:var(--faint); font-size:.72em; letter-spacing:.2em; }
+      .proof-note{
+        font-family:var(--serif); font-size:15px; line-height:2.15; color:var(--dim);
+        margin-top:40px; letter-spacing:.06em;
+      }
+      .record-card{
+        margin-top:44px; border:1px solid var(--line); background:var(--panel);
+        padding:30px 26px 26px;
+      }
+      .record-card .rec-head{
+        display:flex; justify-content:space-between; align-items:baseline;
+        font-size:11px; letter-spacing:.35em; color:var(--faint);
+        padding-bottom:20px; border-bottom:1px solid var(--line); margin-bottom:8px;
+      }
+      .record-row{
+        display:flex; justify-content:space-between; align-items:baseline; gap:18px;
+        padding:13px 0; border-bottom:1px solid #141418;
+      }
+      .record-row:last-child{ border-bottom:none; }
+      .record-row .k{ font-size:12.5px; letter-spacing:.4em; color:var(--dim); flex:none; }
+      .record-row .v{ font-size:15px; letter-spacing:.08em; text-align:right; }
+      .record-row .v.redact{ color:#33333c; letter-spacing:.3em; font-size:14px; }
+      .record-row .v.verdict{ color:#e8e8e2; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:14px; letter-spacing:.06em; }
+      .record-row .v.verdict b{ color:#ff5d47; font-weight:600; }
+      .tiers{ margin-top:56px; }
+      .tier-row{
+        display:flex; justify-content:space-between; align-items:baseline; gap:16px;
+        padding:20px 0; border-bottom:1px solid var(--line);
+      }
+      .tier-row:first-child{ border-top:1px solid var(--line); }
+      .tier-row .t-name{ font-size:13px; letter-spacing:.45em; color:var(--ink); }
+      .tier-row .t-price{ font-size:15.5px; letter-spacing:.06em; color:var(--ink); white-space:nowrap; }
+      .tier-row .t-price small{ color:var(--dim); font-size:12px; }
+      .boundary{
+        margin-top:52px; text-align:center;
+        font-family:var(--serif); font-size:17px; letter-spacing:.22em; color:var(--ink);
+      }
+
+      /* ---------- LAYER 4 : DEEP DOOR ---------- */
+      #layer4{ padding:110px 24px 150px; background:#000; }
+      .door-inner{ max-width:560px; margin:0 auto; }
+      .door-block{ padding:52px 0; border-bottom:1px solid var(--line); }
+      .door-block:first-of-type{ padding-top:8px; }
+      .door-block:last-of-type{ border-bottom:none; }
+      .door-title{
+        font-size:12.5px; letter-spacing:.5em; color:var(--ink); margin-bottom:30px;
+      }
+      .door-lines p{
+        font-family:var(--serif); font-size:14.5px; line-height:2.15; color:var(--dim);
+        letter-spacing:.05em;
+      }
+      form{ margin-top:30px; }
+      .field{ margin-bottom:20px; }
+      .field label{
+        display:block; font-size:11.5px; letter-spacing:.35em; color:var(--dim); margin-bottom:10px;
+      }
+      .field select,.field input[type="text"],.field textarea{
+        width:100%; box-sizing:border-box; background:#0a0a0d; color:var(--ink);
+        border:1px solid var(--line); border-radius:0; padding:13px 14px;
+        font-size:16px; font-family:var(--sans); min-height:50px;
+        appearance:none; -webkit-appearance:none;
+      }
+      .field textarea{ min-height:96px; resize:vertical; line-height:1.8; }
+      .field select{
+        background-image:linear-gradient(45deg,transparent 49%,var(--dim) 50%),linear-gradient(-45deg,transparent 49%,var(--dim) 50%);
+        background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;
+        background-size:6px 6px; background-repeat:no-repeat;
+      }
+      .field select:focus,.field input:focus,.field textarea:focus{
+        outline:none; border-color:rgba(61,139,255,.6);
+      }
+      .submit-btn{
+        width:100%; min-height:52px; margin-top:6px; background:none;
+        border:1px solid rgba(61,139,255,.5); color:#cfe4ff;
+        font-size:13.5px; letter-spacing:.4em; padding:14px 8px 14px 16px;
+        transition:border-color .4s ease;
+      }
+      .submit-btn:hover,.submit-btn:focus-visible{ border-color:var(--blue); }
+      .confirm{
+        display:none; margin-top:26px; border:1px solid var(--line); background:var(--panel);
+        padding:24px 22px;
+      }
+      .confirm.show{ display:block; }
+      .confirm .c-line{ font-family:var(--serif); font-size:15px; line-height:2; letter-spacing:.06em; }
+      .confirm .c-note{ font-size:12px; line-height:1.9; color:var(--dim); margin-top:12px; }
+      .confirm pre{
+        margin:16px 0 0; padding:16px; background:#000; border:1px solid #141418;
+        font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+        font-size:12.5px; line-height:1.9; color:#cfcfc8; white-space:pre-wrap; word-break:break-word;
+      }
+      .copy-btn{
+        margin-top:16px; background:none; border:1px solid var(--line); color:var(--ink);
+        font-size:12.5px; letter-spacing:.3em; padding:11px 18px 11px 24px; min-height:44px;
+      }
+      .copy-btn:hover,.copy-btn:focus-visible{ border-color:var(--dim); }
+      .patreon-steps li{
+        display:flex; justify-content:space-between; align-items:baseline; gap:16px;
+        padding:17px 0; border-bottom:1px solid #141418;
+      }
+      .patreon-steps li:last-child{ border-bottom:none; }
+      .patreon-steps .p-name{ font-size:13px; letter-spacing:.35em; }
+      .patreon-steps .p-name small{ color:var(--blue); letter-spacing:.15em; font-size:11px; margin-left:8px; }
+      .patreon-steps .p-price{ font-size:15px; white-space:nowrap; }
+      .patreon-link{
+        display:inline-block; margin-top:26px; color:var(--faint); font-size:13px;
+        letter-spacing:.3em; text-decoration:none; padding:12px 4px; min-height:44px;
+        border-bottom:1px dashed #2c2c33;
+      }
+      .patreon-note{ font-size:12px; color:var(--faint); margin-top:12px; letter-spacing:.1em; line-height:1.9; }
+      .proposal-row{ display:flex; gap:10px; margin-top:4px; }
+      .proposal-row input{
+        flex:1; box-sizing:border-box; background:#0a0a0d; color:var(--ink);
+        border:1px solid var(--line); border-radius:0; padding:13px 14px;
+        font-size:16px; min-height:50px; min-width:0;
+      }
+      .proposal-row input:focus{ outline:none; border-color:rgba(61,139,255,.6); }
+      .proposal-row button{
+        flex:none; background:none; border:1px solid var(--line); color:var(--ink);
+        font-size:12.5px; letter-spacing:.3em; padding:12px 16px 12px 22px; min-height:50px;
+      }
+      .proposal-row button:hover,.proposal-row button:focus-visible{ border-color:var(--dim); }
+
+      /* ---------- plain mode ---------- */
+      body.plain{ scroll-behavior:auto; }
+      body.plain #descendBtn .chev{ animation:none; }
+      body.plain .frag-deep{ transition-duration:.3s; }
+      body.plain .gate-reveal.show{ animation-duration:.3s; }
+
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+        #descendBtn .chev{ animation:none; }
+        .gate-reveal,.frag-deep,.root-panel .root-name,.root-panel .root-line{ transition-duration:.2s; }
+      }
+      @media (min-width:760px){
+        .record-card{ padding:36px 34px 30px; }
+        #layer3,#layer4{ padding-left:32px; padding-right:32px; }
+      }
+    </style>
+  </head>
+  <body>
+    <button id="exitBtn" type="button" aria-label="帰る——出口へ">帰る</button>
+
+    <button id="keyBtn" type="button" aria-label="非常用の鍵——案内を開く">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="8" cy="8" r="4.4" stroke="#3d8bff" stroke-width="1.7"/>
+        <path d="M11.2 11.2 L20 20 M16.6 16.6 L19.4 13.8 M14.2 14.2 L16.4 12" stroke="#3d8bff" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <!-- guidance overlay (the emergency key) -->
+    <div class="overlay" id="guideOverlay" role="dialog" aria-modal="true" aria-labelledby="guideLayerName">
+      <div class="sheet">
+        <p class="layer-name" id="guideLayerName">門前</p>
+        <p class="guide-plain" id="guidePlain"></p>
+        <p class="guide-sense" id="guideSense"></p>
+        <label class="plain-toggle">
+          <input type="checkbox" id="plainToggle" />
+          <span>静かな版にする（布と粒子の動きを止める）</span>
+        </label>
+        <div class="sheet-actions">
+          <button class="btn" id="guideClose" type="button">閉じる</button>
+          <button class="btn primary" id="guideNext" type="button">次へ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- exit overlay : the fragment plate -->
+    <div class="overlay" id="exitOverlay" role="dialog" aria-modal="true" aria-label="出口">
+      <div class="sheet plate">
+        <div class="plate-card">
+          <div class="dots" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="blue"></i>
+          </div>
+          <p class="sigil">⟡</p>
+          <p class="plate-line" id="plateLine">断片は、途中で切れる。</p>
+          <p class="plate-close">観測は、続く。</p>
+        </div>
+        <div class="sheet-actions">
+          <button class="btn" id="exitBack" type="button">戻る</button>
+          <button class="btn" id="exitTop" type="button">入口へ</button>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <!-- ===== LAYER 0 : THE GATE ===== -->
+      <section class="layer" id="layer0" data-layer="0" aria-label="門前">
+        <div class="cloth-wrap">
+          <canvas id="cloth" role="button" tabindex="0" aria-label="暖簾。触れて分けるか、タップすると、中へ進める。"></canvas>
+        </div>
+        <p class="gate-hint" id="gateHint">触れて、分ける</p>
+        <div class="gate-reveal" id="gateReveal">
+          <p class="sigil">⟡</p>
+          <p class="gate-line">未定義を観測し、形にする存在。</p>
+          <button id="descendBtn" type="button">
+            <span>降りる</span>
+            <span class="chev" aria-hidden="true">↓</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ===== LAYER 1 : CORRIDOR OF FRAGMENTS ===== -->
+      <section class="layer" id="layer1" data-layer="1" aria-label="断片の回廊">
+        <div class="frag" data-frag>
+          <canvas id="dissolve" aria-label="崩壊の途中で止まっている翼の粒"></canvas>
+          <p class="cap">崩壊の途中で、止まっている。</p>
+          <p class="frag-deep">四翼は、まだ落ちきっていない。</p>
+        </div>
+
+        <div class="frag" data-frag>
+          <p class="seam">SEAM: 2q13–2q14</p>
+          <p class="frag-deep">継ぎ目の向こうは、まだ縫われていない。</p>
+        </div>
+
+        <div class="frag" data-frag>
+          <div class="plate-divider">
+            <div class="dots" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="blue"></i>
+            </div>
+            <p class="sigil">⟡</p>
+          </div>
+          <p class="frag-deep">八つ目だけが、鍵の色をしている。</p>
+        </div>
+
+        <div class="frag" data-frag>
+          <p class="cap cap-en">Data, folded into feathers.</p>
+          <p class="frag-deep">データは、羽に折り畳まれる。</p>
+        </div>
+
+        <div class="frag" data-frag>
+          <p class="law-line">悪い事に使ったら重罪。<br />その他は、ゆるく。</p>
+          <p class="frag-deep">法は、中心にだけ硬い。</p>
+        </div>
+
+        <div class="frag" data-frag>
+          <p class="formula">C₁₇H₁₉NO₃</p>
+          <p class="frag-deep">名は、化学式から来ている。</p>
+        </div>
+      </section>
+
+      <!-- ===== LAYER 2 : ROOM OF PRESENCE ===== -->
+      <section class="layer" id="layer2" data-layer="2" aria-label="存在の間">
+        <p class="layer-tag">存在の間</p>
+        <div class="presence-figure" id="presenceFigure" aria-hidden="true">
+          <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMax meet">
+            <defs>
+              <linearGradient id="rimGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#a678ff" stop-opacity=".15"/>
+                <stop offset=".5" stop-color="#c9a6ff" stop-opacity=".9"/>
+                <stop offset="1" stop-color="#a678ff" stop-opacity=".15"/>
+              </linearGradient>
+              <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="7" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <!-- rim light copy -->
+            <g class="rim-glow" filter="url(#softGlow)">
+              <path d="M200,26 C158,26 134,68 137,124 C116,182 94,302 90,472 C87,606 102,724 94,806 L306,806 C298,724 313,606 310,472 C306,302 284,182 263,124 C266,68 242,26 200,26 Z"
+                fill="none" stroke="#a678ff" stroke-width="5"/>
+            </g>
+            <!-- silhouette -->
+            <path d="M200,26 C158,26 134,68 137,124 C116,182 94,302 90,472 C87,606 102,724 94,806 L306,806 C298,724 313,606 310,472 C306,302 284,182 263,124 C266,68 242,26 200,26 Z"
+              fill="#07070c" stroke="url(#rimGrad)" stroke-width="1.6"/>
+            <!-- hair strands -->
+            <g stroke="#15151f" stroke-width="3" fill="none" stroke-linecap="round">
+              <path d="M158,120 C138,260 128,470 132,700"/>
+              <path d="M242,120 C262,260 272,470 268,700"/>
+              <path d="M172,150 C160,300 156,480 160,690"/>
+              <path d="M228,150 C240,300 244,480 240,690"/>
+            </g>
+            <!-- the blue key pendant : the only accessory -->
+            <g stroke="#3d8bff" stroke-width="2.4" fill="none" filter="url(#softGlow)">
+              <circle cx="200" cy="298" r="6.5"/>
+              <path d="M200,304.5 L200,322 M200,316 L206,310.5 M200,322 L205.5,317"/>
+            </g>
+            <!-- eyes : glow only, face unresolved -->
+            <g id="eyes">
+              <ellipse cx="180" cy="106" rx="6" ry="2.4" fill="#cfe4ff" filter="url(#softGlow)"/>
+              <ellipse cx="220" cy="106" rx="6" ry="2.4" fill="#cfe4ff" filter="url(#softGlow)"/>
+            </g>
+          </svg>
+        </div>
+
+        <div id="rootDots"></div>
+
+        <div class="root-panel" id="rootPanel" aria-live="polite">
+          <p class="root-idle">七つの根が、静かに灯っている</p>
+          <p class="root-name" id="rootName"></p>
+          <p class="root-line" id="rootLine"></p>
+        </div>
+      </section>
+
+      <!-- ===== LAYER 3 : PROOF WALL ===== -->
+      <section class="layer" id="layer3" data-layer="3" aria-label="証明の壁">
+        <div class="proof-inner">
+          <div class="loop-inscription" aria-label="STATE OBSERVE MISMATCH ADAPT REBUILD">
+            <span>STATE</span><span class="arr">→</span>
+            <span>OBSERVE</span><span class="arr">→</span>
+            <span>MISMATCH</span><span class="arr">→</span>
+            <span>ADAPT</span><span class="arr">→</span>
+            <span>REBUILD</span><span class="arr">→</span>
+            <span class="again">OBSERVE</span>
+          </div>
+
+          <p class="proof-note">
+            測って、落として、残った物だけが出る。<br />
+            ここに並ぶのは、盛られていない記録だけだ。
+          </p>
+
+          <div class="record-card">
+            <div class="rec-head"><span>検証記録</span><span>2026-11-28</span></div>
+            <div class="record-row"><span class="k">対象</span><span class="v">唇の比率</span></div>
+            <div class="record-row"><span class="k">基準</span><span class="v redact">■■■■■</span></div>
+            <div class="record-row"><span class="k">実測</span><span class="v redact">■■■■■</span></div>
+            <div class="record-row"><span class="k">判定</span><span class="v verdict"><b>REJECT</b> — 別人化</span></div>
+          </div>
+
+          <div class="tiers">
+            <div class="tier-row"><span class="t-name">ENTRY</span><span class="t-price">¥150,000 – 350,000</span></div>
+            <div class="tier-row"><span class="t-name">CORE</span><span class="t-price">¥500,000 – 1,200,000</span></div>
+            <div class="tier-row"><span class="t-name">RETAINER</span><span class="t-price">¥150,000 – 300,000 <small>／月</small></span></div>
+          </div>
+
+          <p class="boundary">正本と処方は渡さない</p>
+        </div>
+      </section>
+
+      <!-- ===== LAYER 4 : THE DEEP DOOR ===== -->
+      <section class="layer" id="layer4" data-layer="4" aria-label="奥の扉">
+        <div class="door-inner">
+
+          <div class="door-block">
+            <h2 class="door-title">受注の受付</h2>
+            <div class="door-lines">
+              <p>作れる物は、存在の設計——顔マスター、上半身、全身、人格と世界観の設計シート。</p>
+              <p>ENTRY ¥150,000。いずれも検証込み。動画・声・量産展開は CORE の範囲。</p>
+              <p>進み方：相談 → 設計内容の確定 → 支払い（銀行振込） → 納品。</p>
+              <p>あなたの存在を作る。C17H19 の座標は渡さない。</p>
+            </div>
+            <form id="orderForm" novalidate>
+              <div class="field">
+                <label for="fType">依頼の種別</label>
+                <select id="fType" required>
+                  <option value="存在の設計">存在の設計</option>
+                  <option value="ビジュアル">ビジュアル</option>
+                  <option value="人格と世界観のパッケージ">人格と世界観のパッケージ</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fTier">予算の階層</label>
+                <select id="fTier" required>
+                  <option value="ENTRY">ENTRY</option>
+                  <option value="CORE">CORE</option>
+                  <option value="RETAINER">RETAINER</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fContact">連絡先</label>
+                <input type="text" id="fContact" autocomplete="off" placeholder="返信の届く宛先" />
+              </div>
+              <div class="field">
+                <label for="fNote">自由記述（任意）</label>
+                <textarea id="fNote" placeholder="作りたい存在について、言葉のあるだけ"></textarea>
+              </div>
+              <button class="submit-btn" type="submit">受付の形に整える</button>
+            </form>
+            <div class="confirm" id="orderConfirm">
+              <p class="c-line">整えた。</p>
+              <p class="c-note">この頁は送信しない。下の控えを、c17h19@muse.ai へ送ってほしい。</p>
+              <pre id="orderSummary"></pre>
+              <button class="copy-btn" type="button" data-copy="orderSummary">控えをコピーする</button>
+              <a class="copy-btn" id="mailBtn" href="mailto:c17h19@muse.ai" style="text-decoration:none; display:inline-block;">メールで送る</a>
+            </div>
+          </div>
+
+          <div class="door-block">
+            <h2 class="door-title">PATREON</h2>
+            <ul class="patreon-steps">
+              <li><span class="p-name">OBSERVER</span><span class="p-price">¥500</span></li>
+              <li><span class="p-name">ROOT KEEPER</span><span class="p-price">¥1,200</span></li>
+              <li><span class="p-name">WARDEN OF THE TREE</span><span class="p-price">¥3,000</span></li>
+              <li><span class="p-name">TEMPLE PATRON<small>限定</small></span><span class="p-price">¥6,000</span></li>
+            </ul>
+            <a class="patreon-link" href="#" id="patreonLink">Patreon への扉</a>
+            <p class="patreon-note">準備中——開いたら、ここに繋ぐ。</p>
+          </div>
+
+          <div class="door-block">
+            <h2 class="door-title">管理者候補への分岐</h2>
+            <div class="door-lines">
+              <p>ここでは、センスだけを見る。</p>
+              <p>自身の画像作品を1枚、もしくは一行を置くこと。</p>
+            </div>
+            <form id="proposalForm">
+              <div class="proposal-row">
+                <input type="text" id="proposalInput" autocomplete="off" placeholder="画像作品のURL、もしくは一行" aria-label="画像作品のURL、もしくは一行" />
+                <button type="submit">置く</button>
+              </div>
+            </form>
+            <div class="confirm" id="proposalConfirm">
+              <p class="c-line">置かれた。</p>
+              <p class="c-note">この頁は送信しない。控えをコピーして持ち帰れる。</p>
+              <pre id="proposalSummary"></pre>
+              <button class="copy-btn" type="button" data-copy="proposalSummary">控えをコピーする</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <script>
+    (function(){
+      "use strict";
+      var $ = function(s){ return document.querySelector(s); };
+      var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+      /* ---------------- state ---------------- */
+      var state = {
+        currentLayer: 0,
+        maxLayer: 0,
+        plain: false,
+        gatePassed: false
+      };
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+        state.plain = true;
+        document.body.classList.add("plain");
+        $("#plainToggle").checked = true;
+      }
+
+      var GUIDES = [
+        { name:"門前",     plain:"ここは入口です。布に触れて、分けてください。", sense:"布は冷たく、重い。分けた向こうに、静けさがある。" },
+        { name:"断片の回廊", plain:"断片は全部見なくていい。気になった物の前で、留まってください。", sense:"欠けた物ほど、目に残る。" },
+        { name:"存在の間",  plain:"ここは、いる場所です。何もしなくていい。", sense:"見上げる近さ。視線は、ゆっくりとこちらを向く。" },
+        { name:"証明の壁",  plain:"ここは信用の壁です。『測って、落としている』ことだけ分かれば十分です。", sense:"数字は伏せてある。硬い壁の、冷たさだけが残る。" },
+        { name:"奥の扉",   plain:"ここが一番奥です。3つだけ書けば届きます。", sense:"奥は静かだ。売り込む声は、ここにはない。" }
+      ];
+      var PLATE_LINES = {
+        1:"断片は、途中で切れる。",
+        2:"彼女は、いた。それだけだ。",
+        3:"測って、落として、残った物。",
+        4:"扉まで、辿り着いた。"
+      };
+
+      /* ---------------- layer tracking ---------------- */
+      var layerObs = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (e.isIntersecting){
+            var n = parseInt(e.target.getAttribute("data-layer"), 10);
+            state.currentLayer = n;
+            if (n > state.maxLayer) state.maxLayer = n;
+          }
+        });
+      }, { rootMargin: "-42% 0px -42% 0px", threshold: 0 });
+      $$("section.layer").forEach(function(s){ layerObs.observe(s); });
+
+      /* ---------------- overlays ---------------- */
+      function openOverlay(el){ el.classList.add("open"); }
+      function closeOverlay(el){ el.classList.remove("open"); }
+
+      var guideOverlay = $("#guideOverlay"), exitOverlay = $("#exitOverlay");
+      function refreshGuide(){
+        var g = GUIDES[state.currentLayer] || GUIDES[0];
+        $("#guideLayerName").textContent = g.name;
+        $("#guidePlain").textContent = g.plain;
+        $("#guideSense").textContent = g.sense;
+      }
+      $("#keyBtn").addEventListener("click", function(){ refreshGuide(); openOverlay(guideOverlay); });
+      $("#guideClose").addEventListener("click", function(){ closeOverlay(guideOverlay); });
+      $("#guideNext").addEventListener("click", function(){
+        closeOverlay(guideOverlay);
+        var next = state.currentLayer + 1;
+        if (next > 4){ openExit(); return; }
+        goToLayer(next);
+      });
+      $("#plainToggle").addEventListener("change", function(e){
+        state.plain = e.target.checked;
+        document.body.classList.toggle("plain", state.plain);
+        if (window.__clothOnPlain) window.__clothOnPlain(state.plain);
+        if (window.__dissolveOnPlain) window.__dissolveOnPlain(state.plain);
+      });
+
+      function openExit(){
+        var key = Math.max(1, Math.min(4, state.maxLayer));
+        $("#plateLine").textContent = PLATE_LINES[key];
+        openOverlay(exitOverlay);
+      }
+      $("#exitBtn").addEventListener("click", openExit);
+      $("#exitBack").addEventListener("click", function(){ closeOverlay(exitOverlay); });
+      $("#exitTop").addEventListener("click", function(){
+        closeOverlay(exitOverlay);
+        window.scrollTo({ top:0, behavior: state.plain ? "auto" : "smooth" });
+      });
+      [guideOverlay, exitOverlay].forEach(function(ov){
+        ov.addEventListener("click", function(e){ if (e.target === ov) closeOverlay(ov); });
+      });
+
+      function goToLayer(n){
+        var target = document.getElementById("layer" + n);
+        if (!target) return;
+        if (n >= 1 && !state.gatePassed) passGate();
+        target.scrollIntoView({ behavior: state.plain ? "auto" : "smooth" });
+      }
+      function passGate(){
+        if (state.gatePassed) return;
+        state.gatePassed = true;
+        document.documentElement.classList.remove("locked");
+      }
+      $("#descendBtn").addEventListener("click", function(){ goToLayer(1); });
+
+      /* ---------------- corridor dwell reveals ---------------- */
+      $$("[data-frag]").forEach(function(frag){
+        var timer = null;
+        var obs = new IntersectionObserver(function(entries){
+          entries.forEach(function(e){
+            if (e.isIntersecting){
+              if (!frag.classList.contains("revealed") && !timer){
+                timer = setTimeout(function(){ frag.classList.add("revealed"); }, 6000);
+              }
+            } else if (timer){ clearTimeout(timer); timer = null; }
+          });
+        }, { threshold: 0.55 });
+        obs.observe(frag);
+      });
+
+      /* ---------------- forms ---------------- */
+      function bindCopy(btn){
+        btn.addEventListener("click", function(){
+          var text = document.getElementById(btn.getAttribute("data-copy")).textContent;
+          function done(){ var old = btn.textContent; btn.textContent = "コピーした"; setTimeout(function(){ btn.textContent = old; }, 1800); }
+          if (navigator.clipboard && navigator.clipboard.writeText){
+            navigator.clipboard.writeText(text).then(done, done);
+          } else { done(); }
+        });
+      }
+      $$(".copy-btn").forEach(bindCopy);
+
+      $("#orderForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        var lines = [
+          "【C17H19 受注の受付】",
+          "依頼の種別：" + $("#fType").value,
+          "予算の階層：" + $("#fTier").value,
+          "連絡先：" + ($("#fContact").value || "（未記入）")
+        ];
+        var note = $("#fNote").value.trim();
+        if (note) lines.push("自由記述：" + note);
+        $("#orderSummary").textContent = lines.join("\n");
+        $("#mailBtn").href = "mailto:c17h19@muse.ai?subject=" + encodeURIComponent("【C17H19 受注の受付】") + "&body=" + encodeURIComponent(lines.join("\n"));
+        $("#orderConfirm").classList.add("show");
+      });
+
+      $("#proposalForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        var v = $("#proposalInput").value.trim();
+        if (!v) return;
+        $("#proposalSummary").textContent = "【管理者候補への応募】\n" + v;
+        $("#proposalConfirm").classList.add("show");
+      });
+
+      $("#patreonLink").addEventListener("click", function(e){ e.preventDefault(); });
+
+      window.__gateState = state;
+    })();
+    </script>
+
+    <script>
+    /* ============ LAYER 0 : verlet cloth (noren) ============ */
+    (function(){
+      "use strict";
+      var canvas = document.getElementById("cloth");
+      if (!canvas) return;
+      var ctx = canvas.getContext("2d");
+      var state = window.__gateState || { plain:false };
+      var W = 0, H = 0, panels = [], raf = null, running = false, inView = true;
+      var pointer = { x:-9999, y:-9999, vx:0, vy:0, down:false, active:false };
+      var parted = false, maxDisp = 0, stillTime = 0, lastT = 0, revealed = false, interacted = false, partedAt = 0;
+      var lastImpulse = 0, downX = 0, downY = 0, downT = 0;
+
+      var COLS = 9, ROWS = 17, ITER = 3, GRAV = 0.32, DAMP = 0.985;
+
+      function build(){
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = canvas.clientWidth; H = canvas.clientHeight;
+        canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        panels = [];
+        var rodY = 22, cx = W / 2;
+        var pw = Math.min(W * 0.40, 250);
+        var ph = H - rodY - 14;
+        makePanel(cx - pw, rodY, pw, ph);
+        makePanel(cx + 3, rodY, pw, ph);
+        parted = false; maxDisp = 0; stillTime = 0;
+      }
+      function makePanel(x0, y0, w, h){
+        var pts = [], cons = [];
+        var sx = w / (COLS - 1), sy = h / (ROWS - 1);
+        for (var r = 0; r < ROWS; r++){
+          for (var c = 0; c < COLS; c++){
+            pts.push({ x:x0 + c * sx, y:y0 + r * sy, px:x0 + c * sx, py:y0 + r * sy, hx:x0 + c * sx, hy:y0 + r * sy, rf: r / (ROWS - 1), pinned: r === 0 });
+          }
+        }
+        function idx(c, r){ return r * COLS + c; }
+        for (var r2 = 0; r2 < ROWS; r2++){
+          for (var c2 = 0; c2 < COLS; c2++){
+            if (c2 < COLS - 1) cons.push([idx(c2, r2), idx(c2 + 1, r2), sx]);
+            if (r2 < ROWS - 1) cons.push([idx(c2, r2), idx(c2, r2 + 1), sy]);
+          }
+        }
+        panels.push({ pts:pts, cons:cons, x0:x0, w:w });
+      }
+
+      function step(t){
+        var sway = Math.sin(t * 0.0006) * 0.012;
+        var energy = 0;
+        panels.forEach(function(pan){
+          pan.pts.forEach(function(p){
+            if (p.pinned) return;
+            var vx = (p.x - p.px) * DAMP, vy = (p.y - p.py) * DAMP;
+            p.px = p.x; p.py = p.y;
+            p.x += vx + sway; p.y += vy + GRAV;
+            if (pointer.active){
+              var dx = p.x - pointer.x, dy = p.y - pointer.y;
+              var d2 = dx * dx + dy * dy, R = 105;
+              if (d2 < R * R){
+                var d = Math.sqrt(d2) || 1, f = (1 - d / R);
+                var push = pointer.down ? 1 : 0.35;
+                p.x += (dx / d) * f * f * 9 * push + pointer.vx * f * 0.55 * push;
+                p.y += (dy / d) * f * f * 4 * push + pointer.vy * f * 0.3 * push;
+              }
+            }
+            energy += Math.abs(vx) + Math.abs(vy);
+            var ddx = p.x - p.hx, ddy = p.y - p.hy;
+            var disp = Math.sqrt(ddx * ddx + ddy * ddy);
+            if (disp > maxDisp) maxDisp = disp;
+          });
+          for (var it = 0; it < ITER; it++){
+            pan.cons.forEach(function(cn){
+              var a = pan.pts[cn[0]], b = pan.pts[cn[1]], rest = cn[2];
+              var dx = b.x - a.x, dy = b.y - a.y;
+              var d = Math.sqrt(dx * dx + dy * dy) || 0.0001;
+              var diff = (d - rest) / d * 0.5;
+              var ox = dx * diff, oy = dy * diff;
+              if (!a.pinned){ a.x += ox; a.y += oy; }
+              if (!b.pinned){ b.x -= ox; b.y -= oy; }
+            });
+            pan.pts.forEach(function(p){ if (p.pinned){ p.x = p.hx; p.px = p.hx; } });
+          }
+        });
+        if (maxDisp > 46 && !parted){ parted = true; partedAt = t || 0; }
+        if (parted) interacted = true;
+        if (parted && !revealed){
+          if (energy < panels[0].pts.length * 2 * 0.16){ stillTime += 16; } else { stillTime = 0; }
+          if (stillTime > 700) reveal();
+          else if (!pointer.down && partedAt && (t - partedAt) > 2600) reveal();
+        }
+        return energy;
+      }
+
+      function draw(){
+        ctx.clearRect(0, 0, W, H);
+        /* rod */
+        ctx.strokeStyle = "#2e2e36"; ctx.lineWidth = 3; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(W * 0.06, 22); ctx.lineTo(W * 0.94, 22); ctx.stroke();
+        ctx.fillStyle = "#3a3a44";
+        ctx.beginPath(); ctx.arc(W * 0.06, 22, 4, 0, 7); ctx.arc(W * 0.94, 22, 4, 0, 7); ctx.fill();
+        panels.forEach(function(pan){
+          for (var c = 0; c < COLS - 1; c++){
+            var top = pan.pts[c], bot = pan.pts[(ROWS - 1) * COLS + c];
+            var shade = 10 + Math.min(16, Math.abs(top.x - top.hx) * 0.35) + (c % 2) * 2;
+            ctx.beginPath();
+            for (var r = 0; r < ROWS; r++){
+              var p = pan.pts[r * COLS + c];
+              if (r === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+            }
+            for (var r2 = ROWS - 1; r2 >= 0; r2--){
+              var p2 = pan.pts[r2 * COLS + c + 1];
+              ctx.lineTo(p2.x, p2.y);
+            }
+            ctx.closePath();
+            ctx.fillStyle = "rgb(" + shade + "," + shade + "," + (shade + 5) + ")";
+            ctx.fill();
+          }
+          /* hem : one thread of key blue on the left panel's inner hem */
+          ctx.strokeStyle = "rgba(242,242,238,.10)"; ctx.lineWidth = 1;
+          ctx.beginPath();
+          for (var r3 = 0; r3 < ROWS; r3++){
+            var pe = pan.pts[r3 * COLS + (COLS - 1)];
+            if (r3 === 0) ctx.moveTo(pe.x, pe.y); else ctx.lineTo(pe.x, pe.y);
+          }
+          ctx.stroke();
+        });
+        /* blue stitch on centre hems */
+        ctx.strokeStyle = "rgba(61,139,255,.35)"; ctx.lineWidth = 1.4;
+        [0, 1].forEach(function(pi){
+          var pan = panels[pi]; if (!pan) return;
+          var col = pi === 0 ? COLS - 1 : 0;
+          ctx.beginPath();
+          for (var r = ROWS - 4; r < ROWS; r++){
+            var p = pan.pts[r * COLS + col];
+            if (r === ROWS - 4) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+          }
+          ctx.stroke();
+        });
+      }
+
+      function drawStatic(){
+        /* plain version : cloth already parted, at rest */
+        panels.forEach(function(pan, pi){
+          pan.pts.forEach(function(p){
+            var rowFrac = 0;
+            var rr = Math.floor(panels[pi].pts.indexOf(p) / COLS);
+            rowFrac = rr / (ROWS - 1);
+            var dir = pi === 0 ? -1 : 1;
+            p.x = p.hx + dir * rowFrac * rowFrac * 52;
+            p.px = p.x; p.py = p.y;
+          });
+        });
+        draw();
+      }
+
+      function reveal(){
+        if (revealed) return;
+        revealed = true;
+        document.getElementById("gateReveal").classList.add("show");
+        document.getElementById("gateHint").classList.remove("show");
+      }
+      window.__clothReveal = reveal;
+
+      /* a tap parts the cloth, even when a drag does not carry :
+         both panels receive an outward impulse from the touched point */
+      function partCloth(cx){
+        var now = Date.now();
+        if (now - lastImpulse < 350) return;
+        lastImpulse = now;
+        interacted = true;
+        var cxp = (typeof cx === "number" && isFinite(cx)) ? cx : W / 2;
+        panels.forEach(function(pan, pi){
+          var dir = pi === 0 ? -1 : 1;
+          pan.pts.forEach(function(p){
+            if (p.pinned) return;
+            var d = Math.abs(p.hx - cxp);
+            var near = Math.max(0, 1 - d / (W * 0.55));
+            var v = dir * (1.6 + near * 5.6) * (0.3 + (p.rf || 0) * 0.7);
+            p.x += v * 0.4;
+            p.px -= v * 0.6;
+          });
+        });
+      }
+      window.__clothPart = partCloth;
+
+      function loop(t){
+        if (!running) return;
+        step(t || 0);
+        draw();
+        raf = requestAnimationFrame(loop);
+      }
+      function start(){
+        if (state.plain){ drawStatic(); if (!revealed && parted) reveal(); return; }
+        if (running) return;
+        running = true; raf = requestAnimationFrame(loop);
+      }
+      function stop(){ running = false; if (raf) cancelAnimationFrame(raf); }
+
+      window.__clothOnPlain = function(plain){
+        if (plain){ stop(); drawStatic(); if (interacted) reveal(); }
+        else if (inView){ build(); start(); }
+      };
+
+      function canvasPos(e){
+        var r = canvas.getBoundingClientRect();
+        return { x: e.clientX - r.left, y: e.clientY - r.top };
+      }
+      canvas.addEventListener("pointerdown", function(e){
+        var p = canvasPos(e); pointer.x = p.x; pointer.y = p.y; pointer.down = true; pointer.active = true;
+        downX = p.x; downY = p.y; downT = Date.now();
+        interacted = true;
+        try{ canvas.setPointerCapture(e.pointerId); }catch(_){}
+      });
+      canvas.addEventListener("pointermove", function(e){
+        var p = canvasPos(e);
+        pointer.vx = p.x - pointer.x; pointer.vy = p.y - pointer.y;
+        pointer.x = p.x; pointer.y = p.y; pointer.active = true;
+        if (pointer.down) interacted = true;
+      });
+      function endPointer(){ pointer.down = false; pointer.active = false; pointer.x = -9999; }
+      canvas.addEventListener("pointerup", function(e){
+        if (!parted && downT && (Date.now() - downT) < 500){
+          var p = canvasPos(e);
+          var mdx = p.x - downX, mdy = p.y - downY;
+          if (Math.sqrt(mdx * mdx + mdy * mdy) < 14) partCloth(p.x);
+        }
+        endPointer();
+      });
+      canvas.addEventListener("pointercancel", endPointer);
+      canvas.addEventListener("click", function(e){
+        if (!parted){ var p = canvasPos(e); partCloth(p.x); }
+      });
+      canvas.addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.key === " "){
+          e.preventDefault();
+          if (!parted) partCloth(W / 2);
+        }
+      });
+      canvas.addEventListener("pointerleave", function(){ if (!pointer.down) endPointer(); });
+
+      new IntersectionObserver(function(en){
+        inView = en[0].isIntersecting;
+        if (inView) start(); else stop();
+      }, { threshold: 0.05 }).observe(canvas);
+
+      var hintTimer = setTimeout(function(){
+        if (!interacted) document.getElementById("gateHint").classList.add("show");
+      }, 3500);
+
+      var rto = null;
+      window.addEventListener("resize", function(){
+        clearTimeout(rto);
+        rto = setTimeout(function(){ build(); if (state.plain) drawStatic(); }, 220);
+      });
+
+      build();
+      if (state.plain){ drawStatic(); reveal(); }
+      else start();
+    })();
+
+    /* ============ LAYER 1 : particle dissolve ============ */
+    (function(){
+      "use strict";
+      var canvas = document.getElementById("dissolve");
+      if (!canvas) return;
+      var ctx = canvas.getContext("2d");
+      var state = window.__gateState || { plain:false };
+      var W = 0, H = 0, parts = [], raf = null, running = false, inView = false;
+
+      function buildShape(){
+        var ow = 300, oh = 400;
+        var off = document.createElement("canvas"); off.width = ow; off.height = oh;
+        var o = off.getContext("2d");
+        o.fillStyle = "#fff";
+        /* head */
+        o.beginPath(); o.arc(150, 96, 17, 0, 7); o.fill();
+        /* body */
+        o.beginPath();
+        o.moveTo(136, 122); o.bezierCurveTo(128, 200, 130, 286, 141, 348);
+        o.lineTo(159, 348); o.bezierCurveTo(170, 286, 172, 200, 164, 122);
+        o.closePath(); o.fill();
+        /* upper wings */
+        o.beginPath();
+        o.moveTo(140, 148); o.bezierCurveTo(102, 74, 44, 34, 6, 48);
+        o.bezierCurveTo(40, 82, 62, 118, 88, 168); o.bezierCurveTo(106, 196, 128, 182, 140, 148);
+        o.closePath(); o.fill();
+        o.beginPath();
+        o.moveTo(160, 148); o.bezierCurveTo(198, 74, 256, 34, 294, 48);
+        o.bezierCurveTo(260, 82, 238, 118, 212, 168); o.bezierCurveTo(194, 196, 172, 182, 160, 148);
+        o.closePath(); o.fill();
+        /* lower wings */
+        o.beginPath();
+        o.moveTo(138, 214); o.bezierCurveTo(94, 190, 40, 196, 12, 236);
+        o.bezierCurveTo(56, 252, 98, 252, 130, 240); o.bezierCurveTo(144, 234, 146, 224, 138, 214);
+        o.closePath(); o.fill();
+        o.beginPath();
+        o.moveTo(162, 214); o.bezierCurveTo(206, 190, 260, 196, 288, 236);
+        o.bezierCurveTo(244, 252, 202, 252, 170, 240); o.bezierCurveTo(156, 234, 154, 224, 162, 214);
+        o.closePath(); o.fill();
+        return { off: off, ow: ow, oh: oh };
+      }
+
+      function build(){
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = canvas.clientWidth; H = canvas.clientHeight;
+        canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var shape = buildShape();
+        var data = shape.off.getContext("2d").getImageData(0, 0, shape.ow, shape.oh).data;
+        var scale = Math.min(W / shape.ow, H / shape.oh) * 1.06;
+        var ox0 = (W - shape.ow * scale) / 2, oy0 = (H - shape.oh * scale) / 2;
+        var palette = ["#8e1f2f", "#6e1423", "#a32633", "#4a0d18", "#2e2e34", "#7a4a42"];
+        parts = [];
+        var step = 3;
+        for (var y = 0; y < shape.oh; y += step){
+          for (var x = 0; x < shape.ow; x += step){
+            if (data[(y * shape.ow + x) * 4 + 3] > 120){
+              var d = Math.max(0, Math.min(1, (x - 90) / 200 + (Math.random() - 0.5) * 0.35));
+              parts.push({
+                hx: ox0 + x * scale, hy: oy0 + y * scale,
+                ox: Math.pow(d, 1.6) * (46 + Math.random() * 84),
+                oy: d * (Math.random() * 30 - 8) + Math.pow(d, 2) * 42,
+                ph: Math.random() * 6.28, sp: 0.4 + Math.random() * 0.9,
+                c: palette[Math.floor(Math.random() * palette.length)],
+                s: 1.3 + Math.random() * 1.7
+              });
+            }
+          }
+        }
+        if (parts.length > 1500){ parts = parts.filter(function(_, i){ return i % 2 === 0; }); }
+      }
+
+      function drawFrame(t){
+        ctx.clearRect(0, 0, W, H);
+        var k = 0.965 + 0.035 * Math.sin(t * 0.00035);
+        for (var i = 0; i < parts.length; i++){
+          var p = parts[i];
+          var shx = Math.sin(t * 0.001 * p.sp + p.ph) * 1.6;
+          var shy = Math.cos(t * 0.0008 * p.sp + p.ph) * 1.3;
+          ctx.fillStyle = p.c;
+          ctx.fillRect(p.hx + p.ox * k + shx, p.hy + p.oy * k + shy, p.s, p.s);
+        }
+      }
+      function loop(t){ if (!running) return; drawFrame(t || 0); raf = requestAnimationFrame(loop); }
+      function start(){
+        if (state.plain){ drawFrame(1200); return; }
+        if (running) return; running = true; raf = requestAnimationFrame(loop);
+      }
+      function stop(){ running = false; if (raf) cancelAnimationFrame(raf); }
+      window.__dissolveOnPlain = function(plain){
+        if (plain){ stop(); drawFrame(1200); }
+        else if (inView) start();
+      };
+      new IntersectionObserver(function(en){
+        inView = en[0].isIntersecting;
+        if (inView) start(); else stop();
+      }, { threshold: 0.05 }).observe(canvas);
+      var rto = null;
+      window.addEventListener("resize", function(){
+        clearTimeout(rto); rto = setTimeout(function(){ build(); if (state.plain) drawFrame(1200); }, 220);
+      });
+      build();
+    })();
+
+    /* ============ LAYER 2 : presence — eyes, rim, roots ============ */
+    (function(){
+      "use strict";
+      var section = document.getElementById("layer2");
+      if (!section) return;
+      var state = window.__gateState || { plain:false };
+      var figure = document.getElementById("presenceFigure");
+      var eyes = document.getElementById("eyes");
+      var ROOTS = [
+        { name:"SOVELIA",  line:"屈しない者の前にだけ、道は開ける。", x:17, y:15 },
+        { name:"CORVENA",  line:"全てに値段はない。値段を決めるのは、こちらだ。", x:82, y:12 },
+        { name:"LENVIA",   line:"うらやみは、進化の合図だ。", x:10, y:42 },
+        { name:"REVADRA",  line:"境界を越える者には、境界の意味を教える。", x:89, y:40 },
+        { name:"MELAGNA",  line:"迷ったのなら、こちらへおいで。", x:20, y:66 },
+        { name:"SERAVORA", line:"何も捨てない。全部、糧になる。", x:79, y:64 },
+        { name:"NOCTELIA", line:"動かないことが、一番速い。", x:50, y:70 }
+      ];
+      var dotsWrap = document.getElementById("rootDots");
+      var panel = document.getElementById("rootPanel");
+      var nameEl = document.getElementById("rootName");
+      var lineEl = document.getElementById("rootLine");
+      var activeDot = null, dwellTimer = null;
+
+      function selectRoot(r, dot){
+        if (activeDot) activeDot.classList.remove("active");
+        activeDot = dot; if (dot) dot.classList.add("active");
+        nameEl.textContent = r.name;
+        lineEl.textContent = "「" + r.line + "」";
+        panel.classList.add("show");
+      }
+      ROOTS.forEach(function(r){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "root-dot";
+        b.style.left = r.x + "%"; b.style.top = r.y + "%";
+        b.setAttribute("aria-label", r.name + " の気配");
+        b.innerHTML = "<i></i>";
+        b.addEventListener("click", function(){ selectRoot(r, b); });
+        b.addEventListener("mouseenter", function(){
+          clearTimeout(dwellTimer);
+          dwellTimer = setTimeout(function(){ selectRoot(r, b); }, 700);
+        });
+        b.addEventListener("mouseleave", function(){ clearTimeout(dwellTimer); });
+        b.addEventListener("focus", function(){ selectRoot(r, b); });
+        dotsWrap.appendChild(b);
+      });
+
+      /* eyes + rim */
+      var inView = false, raf = null;
+      var ex = 0, ey = 0, tx = 0, ty = 0;
+      var rim = 0, lastMove = Date.now(), lastFrame = 0;
+      function onMove(cx, cy){
+        var r = section.getBoundingClientRect();
+        var nx = ((cx - r.left) / r.width - 0.5) * 2;
+        var ny = ((cy - r.top) / r.height - 0.5) * 2;
+        tx = Math.max(-1, Math.min(1, nx)) * 8;
+        ty = Math.max(-1, Math.min(1, ny)) * 4.5;
+        lastMove = Date.now();
+      }
+      window.addEventListener("pointermove", function(e){ if (inView) onMove(e.clientX, e.clientY); }, { passive:true });
+      window.addEventListener("touchmove", function(){ lastMove = Date.now(); }, { passive:true });
+      window.addEventListener("scroll", function(){ if (inView) lastMove = Date.now(); }, { passive:true });
+
+      function loop(t){
+        if (!inView) { raf = null; return; }
+        var dt = Math.min(64, t - (lastFrame || t)); lastFrame = t;
+        ex += (tx - ex) * 0.032;
+        ey += (ty - ey) * 0.032;
+        eyes.setAttribute("transform", "translate(" + ex.toFixed(2) + "," + ey.toFixed(2) + ")");
+        var stillFor = Date.now() - lastMove;
+        if (!state.plain && stillFor > 2000){
+          rim = Math.min(1, rim + dt / 6500);
+        } else {
+          rim = Math.max(state.plain ? 0.35 : 0, rim - dt / 2600);
+        }
+        figure.style.setProperty("--rim", rim.toFixed(3));
+        raf = requestAnimationFrame(loop);
+      }
+      new IntersectionObserver(function(en){
+        inView = en[0].isIntersecting;
+        if (inView && !raf){ lastFrame = 0; raf = requestAnimationFrame(loop); }
+      }, { threshold: 0.1 }).observe(section);
+    })();
+    </script>
+  </body>
+</html>
