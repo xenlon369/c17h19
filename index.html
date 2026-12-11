@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>C17H19 — 入口</title>
+<meta name="description" content="MØRPHIA — 未定義を観測し、形にする存在。⟡ VII / C17H19">
 <style>
 :root{--bg:#000;--ink:#f2f2ee;--dim:#9a9aa2;--faint:#55555e;--line:#232329;--blue:#3d8bff;--purple:#a678ff;--serif:"Hiragino Mincho ProN","YuMincho","Noto Serif JP",serif;--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI",sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
@@ -20,6 +21,11 @@ h1{font-family:var(--serif);font-weight:400;letter-spacing:.35em;font-size:clamp
 a{color:var(--blue);text-decoration:none;letter-spacing:.15em}
 .seal{color:var(--faint);letter-spacing:.3em;font-size:12px;margin-top:48px}
 .scroll{position:absolute;bottom:24px;color:var(--faint);font-size:11px;letter-spacing:.3em}
+.door{display:flex;flex-direction:column;align-items:center;gap:20px;padding:40px 56px;border:1px solid var(--line);border-radius:50%;aspect-ratio:1;justify-content:center;width:min(78vw,360px);transition:border-color .6s,box-shadow .6s}
+.door:hover,.door:focus-visible{border-color:var(--blue);box-shadow:0 0 70px rgba(61,139,255,.28)}
+.door .blue-key{font-size:56px;line-height:1;color:var(--blue);text-shadow:0 0 24px rgba(61,139,255,.8)}
+.door .door-name{font-family:var(--serif);color:var(--ink);letter-spacing:.35em;font-size:18px}
+.door .door-sub{color:var(--dim);letter-spacing:.2em;font-size:12px;line-height:2}
 </style>
 </head>
 <body>
@@ -35,6 +41,20 @@ a{color:var(--blue);text-decoration:none;letter-spacing:.15em}
 <section>
 <div class="ring"><p class="fragment">処方369<br>円環は閉じ、<br>また始まる</p></div>
 <p class="note">用量を守って出す。刺激は設計の内側にある。</p>
+</section>
+<section>
+<a class="door" href="https://morphia-clinic.grok.me" aria-label="MØRPHIA診察室へ">
+<span class="blue-key">⚷</span>
+<span class="door-name">診察室</span>
+<span class="door-sub">青い鍵で開く<br>観測は、ここから深くなる</span>
+</a>
+</section>
+<section>
+<a class="door" href="https://www.patreon.com/c17h19" aria-label="Patreonへ">
+<span class="blue-key">⟡</span>
+<span class="door-name">円環の内側</span>
+<span class="door-sub">支える者は、ここから入る<br>断片は毎日、静かに置かれる</span>
+</a>
 </section>
 <section>
 <p class="lead">受注 — 存在の設計</p>
