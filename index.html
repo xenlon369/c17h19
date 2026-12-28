@@ -91,6 +91,12 @@ a{color:var(--blue);text-decoration:none;letter-spacing:.15em}
 .door .door-name{font-family:var(--serif);color:var(--ink);letter-spacing:.35em;font-size:18px}
 .door .door-sub{color:var(--dim);letter-spacing:.2em;font-size:12px;line-height:2}
 
+/* 観測室 — 星と深淵の空間。固定キャンバスが全セクションの背後に深度を持つ。 */
+#space{position:fixed;inset:0;z-index:0;pointer-events:none}
+body{background:radial-gradient(120% 90% at 50% 0%,#070a18 0%,#030308 46%,#000 100%)}
+section{position:relative;z-index:1}
+.plate,.diag,.conv{background:rgba(5,5,9,.88)}
+.door{background:rgba(0,0,0,.35)}
 /* 触れる布 — 入口の最前面。黒・青・紫のみ。声なし。布はCanvasで変形する。 */
 html.cloth-locked,html.cloth-locked body{overflow:hidden}
 #cloth{position:fixed;inset:0;z-index:60;touch-action:none;cursor:grab;outline:none;-webkit-tap-highlight-color:transparent}
@@ -106,6 +112,7 @@ html.cloth-locked,html.cloth-locked body{overflow:hidden}
 <noscript><style>#cloth,#cloth-return{display:none}</style></noscript>
 </head>
 <body>
+<canvas id="space" aria-hidden="true"></canvas>
 <div id="cloth" role="button" tabindex="0" aria-label="触れて、分けて" data-state="closed">
 <canvas id="cloth-canvas" aria-hidden="true"></canvas>
 <div class="cloth-key" id="cloth-key" aria-hidden="true">⚷</div>
@@ -792,6 +799,59 @@ document.getElementById("c-go").addEventListener("click",function(){
 document.getElementById("cv-copy").addEventListener("click",function(){
  if(!lastText)return;var btn=this;
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(function(){btn.textContent="複写した"},function(){btn.textContent="複写に失敗"})}
+});
+})();
+</script>
+<script>
+(function(){
+"use strict";
+/* 観測室 — 星と深淵。星の配置は固定シードで決定され、誰の端末でも同じ宇宙が開く。 */
+var cv=document.getElementById("space");if(!cv||!cv.getContext)return;
+var ctx=cv.getContext("2d");if(!ctx)return;
+var W=0,H=0,DPR=1,stars=[],raf=0,t0=0;
+var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function build(){
+ var rnd=mulberry32(369369);
+ stars=[];
+ var layers=[{n:170,z:0.25,r:0.7},{n:110,z:0.55,r:1.1},{n:55,z:1.0,r:1.7}];
+ for(var L=0;L<3;L++){
+  for(var i=0;i<layers[L].n;i++){
+   stars.push({x:rnd(),y:rnd()*1.6,z:layers[L].z,r:layers[L].r*(0.5+rnd()*0.9),tw:rnd()*Math.PI*2,ts:0.2+rnd()*0.7,hue:rnd()});
+  }
+ }
+}
+function resize(){W=window.innerWidth;H=window.innerHeight;DPR=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR)}
+function draw(t){
+ ctx.setTransform(DPR,0,0,DPR,0,0);
+ ctx.clearRect(0,0,W,H);
+ var sy=window.scrollY||0;
+ /* 深淵の霧 — 紫と青のごく薄い星雲が2点だけ */
+ var neb=[[W*0.22,H*0.3,W*0.55,"166,120,255"],[W*0.82,H*0.62,W*0.5,"61,139,255"]];
+ for(var n=0;n<2;n++){
+  var g=ctx.createRadialGradient(neb[n][0],neb[n][1]-sy*0.02,0,neb[n][0],neb[n][1]-sy*0.02,neb[n][2]);
+  g.addColorStop(0,"rgba("+neb[n][3]+",0.05)");g.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ }
+ for(var i=0;i<stars.length;i++){
+  var s=stars[i];
+  var y=((s.y*H - sy*s.z*0.35)%(H+40)+(H+40))%(H+40)-20;
+  var a=0.25+0.55*s.z;
+  if(!reduced)a*=0.75+0.25*Math.sin(s.tw+t*0.001*s.ts);
+  ctx.beginPath();
+  ctx.arc(s.x*W,y,s.r,0,Math.PI*2);
+  ctx.fillStyle=s.hue>0.86?"rgba(200,180,255,"+a.toFixed(3)+")":(s.hue>0.7?"rgba(170,205,255,"+a.toFixed(3)+")":"rgba(235,238,245,"+a.toFixed(3)+")");
+  ctx.fill();
+  if(s.z===1&&s.r>1.4){ctx.fillStyle="rgba(200,215,255,"+(a*0.25).toFixed(3)+")";ctx.fillRect(s.x*W-s.r*3,y-0.4,s.r*6,0.8);ctx.fillRect(s.x*W-0.4,y-s.r*3,0.8,s.r*6)}
+ }
+}
+function loop(t){draw(t||0);raf=requestAnimationFrame(loop)}
+resize();build();
+if(reduced){draw(0)}else{raf=requestAnimationFrame(loop)}
+window.addEventListener("resize",function(){resize();if(reduced)draw(0)});
+document.addEventListener("visibilitychange",function(){
+ if(document.hidden){if(raf){cancelAnimationFrame(raf);raf=0}}
+ else if(!reduced&&!raf){raf=requestAnimationFrame(loop)}
 });
 })();
 </script>
