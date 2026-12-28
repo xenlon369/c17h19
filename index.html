@@ -108,6 +108,8 @@ html.cloth-locked,html.cloth-locked body{overflow:hidden}
 #cloth-return{position:fixed;top:0;right:0;bottom:0;width:22px;z-index:59;background:transparent;border:0;padding:0;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .8s;-webkit-tap-highlight-color:transparent}
 #cloth-return span{display:block;width:2px;height:100%;margin-left:auto;margin-right:5px;background:linear-gradient(180deg,transparent,rgba(61,139,255,.75) 22%,rgba(166,120,255,.8) 50%,rgba(61,139,255,.75) 78%,transparent);box-shadow:0 0 10px rgba(122,110,255,.5)}
 #cloth-return.show{opacity:1;pointer-events:auto}
+/* 標本 — 存在のサンプル映像 */
+.sample video{display:block;width:min(400px,84vw);margin:26px auto 0;border:1px solid var(--line);border-radius:6px;background:#000}
 </style>
 <noscript><style>#cloth,#cloth-return{display:none}</style></noscript>
 </head>
@@ -254,6 +256,12 @@ html.cloth-locked,html.cloth-locked body{overflow:hidden}
 <span class="door-sub">支える者は、ここから入る<br>断片は毎日、静かに置かれる</span>
 </a>
 </section>
+<section class="sample">
+<p class="lead">標本 — SAMPLE</p>
+<p class="note">設計された存在は、こうして動く。これは標本001、MØRPHIA。<br>静止画ではない。息をして、こちらへ手を伸ばす存在だ。</p>
+<video src="%E7%94%BB%E9%9D%A2%E3%81%8B%E3%82%89%E5%87%BA%E3%81%A6%E3%81%8D%E3%81%9D%E3%81%86%E3%81%AAM%C3%98RPHIA.mp4" autoplay muted loop playsinline preload="metadata" aria-label="標本001 MØRPHIAの映像"></video>
+</section>
+
 <section>
 <p class="lead">受注 — 存在の設計</p>
 <p class="price">ENTRY ¥150,000</p>
