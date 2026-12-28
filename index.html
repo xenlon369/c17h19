@@ -73,6 +73,17 @@ a{color:var(--blue);text-decoration:none;letter-spacing:.15em}
 .rx-copy{background:transparent;border:1px solid var(--line);color:var(--dim);padding:10px 18px;font-size:12px;letter-spacing:.15em;cursor:pointer;font-family:var(--sans)}
 .rx-copy:hover{border-color:var(--blue);color:var(--ink)}
 .rx-link{font-size:13px;letter-spacing:.12em}
+.conv{max-width:820px;width:100%;text-align:left;border:1px solid var(--line);background:#050507;padding:36px 32px;margin:0 auto}
+.conv .d-name{margin-bottom:0}
+.conv textarea.d-name{resize:vertical;min-height:64px;line-height:1.8}
+.cv-out{display:none;margin-top:30px;border-top:1px solid var(--line);padding-top:26px}
+.cv-out.show{display:block;animation:rxin 1.1s ease both}
+.cv-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:13.5px;line-height:2;color:#d8d8de}
+.cv-row b{color:var(--faint);font-weight:400;letter-spacing:.15em;font-size:11px;min-width:64px;padding-top:4px}
+.cv-style{font-family:ui-monospace,monospace;font-size:12.5px;line-height:2;color:var(--dim);border:1px solid var(--line);padding:14px 16px;margin-top:14px;white-space:pre-wrap;word-break:break-word}
+.cv-price{margin-top:26px;border-top:1px solid var(--line);padding-top:20px;display:grid;gap:10px}
+.cv-price div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--dim);letter-spacing:.06em}
+.cv-price b{color:var(--ink);font-weight:400;font-family:ui-monospace,monospace}
 .scroll{position:absolute;bottom:24px;color:var(--faint);font-size:11px;letter-spacing:.3em}
 .door{display:flex;flex-direction:column;align-items:center;gap:20px;padding:40px 56px;border:1px solid var(--line);border-radius:50%;aspect-ratio:1;justify-content:center;width:min(78vw,360px);transition:border-color .6s,box-shadow .6s}
 .door:hover,.door:focus-visible{border-color:var(--blue);box-shadow:0 0 70px rgba(61,139,255,.28)}
@@ -183,6 +194,45 @@ html.cloth-locked,html.cloth-locked body{overflow:hidden}
 <p class="note">用量を守って出す。刺激は設計の内側にある。</p>
 </section>
 <section>
+<div class="conv" id="conv">
+<div class="diag-head"><span>CONVERSION // 楽曲変換</span><span>C17H19 SIDE-CHAIN EXCHANGE</span></div>
+<p class="diag-lead">あなたの曲の核は保持する。側鎖は、C17H19でしか組めない形に組み替える。</p>
+<p class="diag-sub">変換文法は開示しない。手に入るのは、変換された音の設計だけだ。</p>
+
+<div class="d-field"><div class="d-label"><span>01</span>あなたの楽曲の名</div>
+<input class="d-name" id="c-title" type="text" autocomplete="off" placeholder="楽曲タイトル"></div>
+<div class="d-field"><div class="d-label"><span>02</span>核のモチーフ（消したくない核を一文で）</div>
+<textarea class="d-name" id="c-core" placeholder="例：サビの下降フレーズと、囁く声の質感"></textarea></div>
+<div class="d-field"><div class="d-label"><span>03</span>今の位相</div><div class="chips" id="c-phase"></div></div>
+<div class="d-field"><div class="d-label"><span>04</span>求める作用</div><div class="chips" id="c-effect"></div></div>
+<div class="d-field"><div class="d-label"><span>05</span>身体の座標</div><div class="chips" id="c-body"></div></div>
+<div class="d-field"><div class="d-label"><span>06</span>数字 — 3・6・9</div><div class="chips" id="c-num"></div></div>
+<div class="d-field"><div class="d-label"><span>06+</span>好きな一桁</div><div class="chips" id="c-digit"></div></div>
+<div class="d-field"><div class="d-label"><span>07</span>その曲の色</div><div class="swatches" id="c-color"></div></div>
+
+<button class="d-go" id="c-go" type="button">変 換 処 方</button>
+<div class="d-err" id="c-err"></div>
+
+<div class="cv-out" id="cv-out">
+<div class="rx-code" id="cv-code"></div>
+<div class="rx-dots" id="cv-dots"></div>
+<div class="cv-row"><b>変換先</b><span id="cv-spec"></span></div>
+<div class="cv-row"><b>保持する核</b><span id="cv-core-out"></span></div>
+<div class="cv-style" id="cv-style"></div>
+<p class="rx-desc" id="cv-note"></p>
+<div class="cv-price">
+<div><span>変換処方のみ（Suno投入用シート）</span><b>¥9,800</b></div>
+<div><span>変換済み音源の納品（1曲・修正1回）</span><b>¥39,800</b></div>
+<div><span>完全変換（音源＋設計刻印カード・修正2回）</span><b>¥79,800</b></div>
+</div>
+<div class="rx-actions">
+<button class="rx-copy" id="cv-copy" type="button">変換処方を複写</button>
+<a class="rx-link" href="mailto:c17h19@muse.ai">変換を依頼する →</a>
+</div>
+</div>
+</div>
+</section>
+<section>
 <a class="door" href="https://xenlon369.github.io/c17h19/clinic/" aria-label="MØRPHIA診察室へ">
 <span class="blue-key">⚷</span>
 <span class="door-name">診察室</span>
@@ -199,7 +249,15 @@ html.cloth-locked,html.cloth-locked body{overflow:hidden}
 <section>
 <p class="lead">受注 — 存在の設計</p>
 <p class="price">ENTRY ¥150,000</p>
-<p class="note">顔マスター・上半身・全身＋人格／世界観シート。検証込み。<br>C17H19の座標・マスター・処方は渡さない。</p>
+<p class="note" style="max-width:560px;text-align:left;line-height:2.2">
+あなたの中にだけ見えている存在がいるはずだ。輪郭はあるのに、顔が定まらない。名前はあるのに、世界にまだいない。<br>
+C17H19の受注は、その存在に——顔と、身体と、人格と、世界を与える仕事だ。<br><br>
+納品されるもの：顔マスター／上半身／全身の3点に、人格と世界観のシート、そして検証の記録。美しさの基準を通過したものだけが届く。通過しなかったものは、届かない。<br><br>
+渡さないものもある。設計の座標、マスターの生成文法、処方——その存在が「なぜその顔なのか」の核心は、C17H19の内側に残る。あなたの手に残るのは、世界に一つだけの存在そのものだ。<br><br>
+一日に仕上げられるのは、最大で5存在まで。順番は、申込みの到達順ではなく、存在の熱で決まる。<br>
+入口は一つ。ここから先は、設計の対話が始まる。
+</p>
+<p style="margin-top:28px"><a href="mailto:c17h19@muse.ai">c17h19@muse.ai</a></p>
 </section>
 <section>
 <p class="lead">連絡</p>
@@ -654,6 +712,76 @@ document.addEventListener("visibilitychange",function(){
 });
 document.documentElement.classList.add("cloth-locked");
 resize();draw();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+/* 楽曲変換 v0.2 — 決定性変換処方。文法の内訳は開示しない。 */
+function norm(s){return (s||"").normalize("NFKC").trim().toLowerCase()}
+function fnv(str){var h=2166136261;var bytes=unescape(encodeURIComponent(str));for(var i=0;i<bytes.length;i++){h^=bytes.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+var PH=["重い","軽い","熱い","冷たい","静か","騒がしい"],PHB=[0,1,1,0,0,1];
+var EF=["眠り","覚醒","鎮静","昂揚","忘却","集中"],EFB=[0,1,0,1,0,1];
+var BD=["頭","胸","背中","手","腹","脚"],BDB=[0,0,0,1,1,1];
+var CL=[["藍",0,"#2b3a8f"],["青",0,"#3d8bff"],["紫",0,"#a678ff"],["黒",0,"#101014"],["銀",0,"#c9ccd4"],["深緑",0,"#14532d"],["白",1,"#f5f5f0"],["金",1,"#d4af37"],["赤",1,"#c0392b"],["橙",1,"#e67e22"],["桃",1,"#f2a7bb"],["黄",1,"#e8d44d"]];
+var BPM={"眠り":[60,72],"鎮静":[72,84],"忘却":[66,90],"覚醒":[100,118],"集中":[92,100],"昂揚":[118,132]};
+var TIMBRE={"重い":"low-end saturated sub weight, dense pressure","軽い":"floating weightless pads, airy high shimmer","熱い":"distorted resonant heat, overdriven harmonics","冷たい":"crystalline frozen highs, glassy precision","静か":"reverb-drowned stillness, vast negative space","騒がしい":"dense granular particles, restless micro-motion"};
+var TIMBRE_JP={"重い":"低域飽和の重さ","軽い":"浮遊する無重力パッド","熱い":"歪み共鳴の熱","冷たい":"結晶質の冷たい高域","静か":"残響に沈む静けさ","騒がしい":"高密度の粒状運動"};
+var MINOR=["A minor","D minor","E minor","F minor","G minor","B minor"],MAJOR=["C major","G major","D major","A major","F major","E major"];
+var STRUCT={3:"三部循環構成（導入→核→回帰）",6:"六拍ループ構成（核を6拍で回す）",9:"九層漸増構成（静→核→頂点へ9段）"};
+var STRUCT_EN={3:"three-part cycle: intro, core, return",6:"six-beat loop architecture around the core motif",9:"nine-layer gradual build from silence to peak"};
+var sel={phase:-1,effect:-1,body:-1,num:-1,digit:-1,color:-1};
+function chips(id,items,key){
+ var box=document.getElementById(id);
+ items.forEach(function(v,i){
+  var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=String(v);
+  b.addEventListener("click",function(){sel[key]=i;var cs=box.children;for(var j=0;j<cs.length;j++)cs[j].classList.toggle("on",j===i)});
+  box.appendChild(b);
+ });
+}
+chips("c-phase",PH,"phase");chips("c-effect",EF,"effect");chips("c-body",BD,"body");
+chips("c-num",[3,6,9],"num");chips("c-digit",[0,1,2,3,4,5,6,7,8,9],"digit");
+var sw=document.getElementById("c-color");
+CL.forEach(function(it,i){
+ var b=document.createElement("button");b.type="button";b.className="sw";b.style.background=it[2];b.title=it[0];b.setAttribute("aria-label",it[0]);
+ b.addEventListener("click",function(){sel.color=i;var cs=sw.children;for(var j=0;j<cs.length;j++)cs[j].classList.toggle("on",j===i)});
+ sw.appendChild(b);
+});
+var lastText="";
+document.getElementById("c-go").addEventListener("click",function(){
+ var err=document.getElementById("c-err");
+ var title=document.getElementById("c-title").value;
+ var core=document.getElementById("c-core").value.trim();
+ if(!norm(title)){err.textContent="楽曲の名が置かれていない。";return}
+ if(sel.phase<0||sel.effect<0||sel.body<0||sel.num<0||sel.digit<0||sel.color<0){err.textContent="座標が揃っていない。全てを置け。";return}
+ err.textContent="";
+ var h=fnv(norm(title));
+ var ph=PH[sel.phase],ef=EF[sel.effect],bd=BD[sel.body],num=[3,6,9][sel.num],dig=sel.digit,cl=CL[sel.color];
+ var bits=[h%2,PHB[sel.phase],EFB[sel.effect],BDB[sel.body],(num+dig)%2,cl[1]];
+ var code=bits.join("");
+ var checksum=("0"+(h%256).toString(16).toUpperCase()).slice(-2);
+ var range=BPM[ef],bpm=range[0]+(h%(range[1]-range[0]+1));
+ var key;
+ if(cl[0]==="黒"||cl[0]==="銀"){key="無調ドローン基底"}
+ else if(cl[1]===0){key=MINOR[h%6]}else{key=MAJOR[h%6]}
+ var keyEn=(key==="無調ドローン基底")?"atonal drone foundation":key;
+ var spec="BPM "+bpm+" ／ "+key+" ／ "+TIMBRE_JP[ph]+" ／ "+STRUCT[num]+" ／ 作用："+ef+"（"+bd+"へ）";
+ var style="C17H19 conversion — keep the core motif exactly: "+(core||"the song's nucleus")+"\nStyle: "+TIMBRE[ph]+", "+bpm+" BPM, "+keyEn+", "+STRUCT_EN[num]+", cinematic dark gravity, precise minimal motion, maximum control\nEffect target: "+ef+" / body coordinate: "+bd+"\nMedical code: "+code+" :: #"+checksum;
+ document.getElementById("cv-code").textContent=code+" :: #"+checksum;
+ document.getElementById("cv-dots").textContent=bits.map(function(b){return b===1?"●":"○"}).join("");
+ document.getElementById("cv-spec").textContent=spec;
+ document.getElementById("cv-core-out").textContent=core?core:"（核の記述なし — 楽曲そのものから抽出する）";
+ document.getElementById("cv-style").textContent=style;
+ document.getElementById("cv-note").textContent="これは変換の型の開示まで。側鎖の組み替え文法そのものは、C17H19の内側にある。完全な変換は依頼で納品される。";
+ lastText="C17H19 楽曲変換 // 医療コード "+code+" :: #"+checksum+"｜"+spec;
+ var out=document.getElementById("cv-out");
+ out.classList.remove("show");void out.offsetWidth;out.classList.add("show");
+ out.scrollIntoView({behavior:"smooth",block:"center"});
+});
+document.getElementById("cv-copy").addEventListener("click",function(){
+ if(!lastText)return;var btn=this;
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(function(){btn.textContent="複写した"},function(){btn.textContent="複写に失敗"})}
+});
 })();
 </script>
 </body>
