@@ -34,6 +34,45 @@ a{color:var(--blue);text-decoration:none;letter-spacing:.15em}
 .alloc-list b{display:inline-block;width:52px;font-family:ui-monospace,monospace;color:var(--ink);font-weight:400}
 .plate-foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--dim);letter-spacing:.08em}
 .plate-foot a{border-bottom:1px solid rgba(61,139,255,.5);padding-bottom:2px}
+.diag{max-width:820px;width:100%;text-align:left;border:1px solid var(--line);background:#050507;padding:36px 32px;margin:0 auto}
+.diag-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11px;letter-spacing:.25em;color:var(--faint);border-bottom:1px solid var(--line);padding-bottom:14px}
+.diag-lead{font-family:var(--serif);font-size:17px;letter-spacing:.1em;color:var(--ink);margin:24px 0 8px}
+.diag-sub{font-size:12px;color:var(--faint);letter-spacing:.08em;line-height:2;margin:0 0 26px}
+.d-field{margin-bottom:24px}
+.d-label{font-size:11px;letter-spacing:.22em;color:var(--dim);margin-bottom:10px}
+.d-label span{color:var(--purple);font-family:ui-monospace,monospace;margin-right:8px}
+.d-name{width:100%;background:#0a0a0e;border:1px solid var(--line);color:var(--ink);padding:12px 14px;font-size:15px;letter-spacing:.08em;font-family:var(--sans)}
+.d-name:focus{outline:none;border-color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:transparent;border:1px solid var(--line);color:var(--dim);padding:9px 16px;font-size:13px;letter-spacing:.12em;cursor:pointer;font-family:var(--sans);transition:border-color .3s,color .3s}
+.chip:hover{border-color:var(--dim)}
+.chip.on{border-color:var(--blue);color:var(--ink);box-shadow:0 0 18px rgba(61,139,255,.18)}
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.sw{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);cursor:pointer;padding:0;transition:transform .2s,border-color .2s}
+.sw.on{border-color:#f2f2ee;transform:scale(1.15)}
+.d-free{margin-top:12px;width:100%;background:#0a0a0e;border:1px solid var(--line);color:var(--dim);padding:9px 12px;font-size:13px;font-family:var(--sans)}
+.d-free:focus{outline:none;border-color:var(--blue);color:var(--ink)}
+.d-go{width:100%;margin-top:6px;background:transparent;border:1px solid var(--blue);color:var(--ink);padding:15px;font-size:14px;letter-spacing:.35em;text-indent:.35em;cursor:pointer;font-family:var(--serif);transition:box-shadow .4s}
+.d-go:hover{box-shadow:0 0 34px rgba(61,139,255,.3)}
+.d-err{color:#c96a6a;font-size:12px;letter-spacing:.1em;min-height:18px;margin-top:10px}
+.rx{display:none;margin-top:34px;border-top:1px solid var(--line);padding-top:28px}
+.rx.show{display:block;animation:rxin 1.1s ease both}
+@keyframes rxin{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:blur(0)}}
+.rx-code{font-family:ui-monospace,monospace;font-size:26px;letter-spacing:.3em;color:var(--ink)}
+.rx-dots{font-size:13px;letter-spacing:.5em;color:var(--blue);margin-top:6px}
+.rx-mol{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start;margin-top:24px}
+.rx-svg{flex:0 0 150px}
+.rx-formula{font-family:ui-monospace,monospace;font-size:16px;color:var(--ink);letter-spacing:.04em;line-height:1.9}
+.rx-desc{font-size:13px;color:var(--dim);line-height:2.1;max-width:520px;margin-top:8px}
+.rx-star{margin-top:22px;font-size:14px;letter-spacing:.08em;color:var(--ink)}
+.rx-star span{color:var(--purple)}
+.rx-effect{margin-top:18px;font-size:13.5px;line-height:2.2;color:#d8d8de;font-family:var(--serif);letter-spacing:.05em}
+.rx-hidden{margin-top:18px;font-size:13px;line-height:2.1;color:var(--dim);border-left:1px solid var(--line);padding-left:16px}
+.rx-re{margin-top:20px;font-size:12px;letter-spacing:.12em;color:var(--blue);min-height:16px}
+.rx-actions{margin-top:24px;display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.rx-copy{background:transparent;border:1px solid var(--line);color:var(--dim);padding:10px 18px;font-size:12px;letter-spacing:.15em;cursor:pointer;font-family:var(--sans)}
+.rx-copy:hover{border-color:var(--blue);color:var(--ink)}
+.rx-link{font-size:13px;letter-spacing:.12em}
 .scroll{position:absolute;bottom:24px;color:var(--faint);font-size:11px;letter-spacing:.3em}
 .door{display:flex;flex-direction:column;align-items:center;gap:20px;padding:40px 56px;border:1px solid var(--line);border-radius:50%;aspect-ratio:1;justify-content:center;width:min(78vw,360px);transition:border-color .6s,box-shadow .6s}
 .door:hover,.door:focus-visible{border-color:var(--blue);box-shadow:0 0 70px rgba(61,139,255,.28)}
@@ -99,6 +138,44 @@ html.cloth-locked,html.cloth-locked body{overflow:hidden}
 </div>
 </section>
 <section>
+<div class="diag" id="diag">
+<div class="diag-head"><span>DIAGNOSIS // お薬診断</span><span>DETERMINISTIC — 64 CODONS</span></div>
+<p class="diag-lead">6つの座標を置け。処方は、一度だけ決まる。</p>
+<p class="diag-sub">同じ座標は、どの端末でも、どの時刻でも、同じ処方へ到達する。あなたのコードは変わらない。</p>
+
+<div class="d-field"><div class="d-label"><span>01</span>観測者の名</div>
+<input class="d-name" id="d-name" type="text" autocomplete="off" placeholder="呼ばれたい名"></div>
+
+<div class="d-field"><div class="d-label"><span>02</span>今の位相</div><div class="chips" id="d-phase"></div></div>
+<div class="d-field"><div class="d-label"><span>03</span>求める作用</div><div class="chips" id="d-effect"></div></div>
+<div class="d-field"><div class="d-label"><span>04</span>身体の座標</div><div class="chips" id="d-body"></div></div>
+<div class="d-field"><div class="d-label"><span>05</span>数字 — 3・6・9 から一つ</div><div class="chips" id="d-num"></div></div>
+<div class="d-field"><div class="d-label"><span>05+</span>好きな一桁</div><div class="chips" id="d-digit"></div></div>
+<div class="d-field"><div class="d-label"><span>06</span>今夜の色</div><div class="swatches" id="d-color"></div>
+<input class="d-free" id="d-colorfree" type="text" autocomplete="off" placeholder="色の自由語（任意 — スウォッチが優先）"></div>
+
+<button class="d-go" id="d-go" type="button">診 断</button>
+<div class="d-err" id="d-err"></div>
+
+<div class="rx" id="rx">
+<div class="rx-code" id="rx-code"></div>
+<div class="rx-dots" id="rx-dots"></div>
+<div class="rx-mol">
+<div class="rx-svg" id="rx-svg"></div>
+<div><div class="rx-formula" id="rx-formula"></div><p class="rx-desc" id="rx-desc"></p></div>
+</div>
+<div class="rx-star" id="rx-star"></div>
+<p class="rx-effect" id="rx-effect"></p>
+<div class="rx-hidden" id="rx-hidden"></div>
+<div class="rx-re" id="rx-re"></div>
+<div class="rx-actions">
+<button class="rx-copy" id="rx-copy" type="button">処方記録を複写</button>
+<a class="rx-link" href="https://xenlon369.github.io/c17h19/clinic/">続きを診察室で開く →</a>
+</div>
+</div>
+</div>
+</section>
+<section>
 <p class="fragment">C₁₇H₁₉NO₃<br>369 — 重力レンズ九尾<br>新月位相<br><br>考察の余白は、観測者のものだ。</p>
 </section>
 <section>
@@ -129,6 +206,162 @@ html.cloth-locked,html.cloth-locked body{overflow:hidden}
 <p style="margin-top:24px"><a href="mailto:c17h19@muse.ai">c17h19@muse.ai</a></p>
 <p class="seal">⟡ VII / C17H19</p>
 </section>
+<script>
+(function(){
+"use strict";
+/* お薬診断 v0.1 — 完全決定性。Math.random() と現在時刻は処方ロジックに使わない。 */
+var PHASE=[
+ {v:"重い",bit:0,skel:"NO3S",skelName:"硫黄架橋・高密度環",short:"硫黄架橋環",meta:"沈殿した鉛の霧"},
+ {v:"軽い",bit:1,skel:"NO2(C≡CH)",skelName:"エチニル鎖・低重力骨格",short:"エチニル低重力骨格",meta:"留まらない微粒子"},
+ {v:"熱い",bit:1,skel:"N2O4",skelName:"ニトロ共役・発熱共鳴環",short:"ニトロ共鳴環",meta:"過剰な共鳴熱"},
+ {v:"冷たい",bit:0,skel:"NO3F",skelName:"フッ素置換・極冷結晶骨格",short:"極冷フッ素結晶",meta:"凍結したノイズ"},
+ {v:"静か",bit:0,skel:"NO3",skelName:"純エーテル閉環・無音構造",short:"純エーテル閉環",meta:"底に沈む残響"},
+ {v:"騒がしい",bit:1,skel:"N2O2(=CH2)",skelName:"二重結合分岐・高振動環",short:"高振動分岐環",meta:"乱反射する信号"}];
+var EFFECT=[
+ {v:"眠り",bit:0,chain:"-OCH3",chainName:"メトキシ沈降側鎖"},
+ {v:"覚醒",bit:1,chain:"-NHCH3",chainName:"メチルアミン励起側鎖"},
+ {v:"鎮静",bit:0,chain:"-OH",chainName:"ヒドロキシ緩和基"},
+ {v:"昂揚",bit:1,chain:"-CN",chainName:"シアノ閃光側鎖"},
+ {v:"忘却",bit:0,chain:"-PO3",chainName:"リン酸遮断エステル"},
+ {v:"集中",bit:1,chain:"-C(=O)",chainName:"カルボニル収束基"}];
+var BODY=[
+ {v:"頭",bit:0,pos:"N-17位"},{v:"胸",bit:0,pos:"C-6位"},{v:"背中",bit:0,pos:"C-14位"},
+ {v:"手",bit:1,pos:"C-3位"},{v:"腹",bit:1,pos:"C-10位"},{v:"脚",bit:1,pos:"C-7位"}];
+var COLORS=[
+ {v:"藍",bit:0,c:"#2b3a8f"},{v:"青",bit:0,c:"#3d8bff"},{v:"紫",bit:0,c:"#a678ff"},{v:"黒",bit:0,c:"#101014"},
+ {v:"銀",bit:0,c:"#c9ccd4"},{v:"深緑",bit:0,c:"#14532d"},
+ {v:"白",bit:1,c:"#f5f5f0"},{v:"金",bit:1,c:"#d4af37"},{v:"赤",bit:1,c:"#c0392b"},{v:"橙",bit:1,c:"#e67e22"},
+ {v:"桃",bit:1,c:"#f2a7bb"},{v:"黄",bit:1,c:"#e8d44d"}];
+var STARS=[
+["Vega（α Lyrae）","静寂の天頂に固定された、蒼白の基準零点。"],["Altair（α Aquilae）","高速で自転し、赤道の膨らんだ夏の疾走者。"],
+["Aldebaran（α Tauri）","牡牛の眼に沈む、橙の古巨星。"],["Capella（α Aurigae）","冬の六角形を率いる、二重の金の光。"],
+["Rigel（β Orionis）","巨人の足元で青白く燃える超巨星。"],["Procyon（α Canis Minoris）","大犬に先駆けて昇る、小犬の前触れ。"],
+["Betelgeuse（α Orionis）","脈動する赤い肩。爆発の予告なく膨らむ巨星。"],["Pollux（β Geminorum）","双子のうち、惑星を抱えた金の兄。"],
+["Castor（α Geminorum）","六重連星を束ねる、白銀の弟。"],["Regulus（α Leonis）","獅子の心臓。自転で歪んだ青白い王星。"],
+["Denebola（β Leonis）","獅子の尾、春の三角の一角を担う跳躍。"],["Arcturus（α Boötis）","北斗の延長線上に佇む、橙の番人。"],
+["Alphecca（α Coronae Borealis）","北の冠に嵌る、真珠の宝石。"],["Zubeneschamali（β Librae）","緑に滲むと伝えられる、北の爪。"],
+["Dschubba（δ Scorpii）","蠍の額。静かに増光し続ける青い刃。"],["Shaula（λ Scorpii）","蠍の毒針、その先端の二連星。"],
+["Kaus Australis（ε Sagittarii）","弓の南端、銀河の中心を指す矢。"],["Alnilam（ε Orionis）","三つ星の中央、最も遠くで最も明るい巨星。"],
+["Spica（α Virginis）","境界の均衡を測る、冷たく鋭い青の連星。"],["Alnitak（ζ Orionis）","三つ星の東端、炎星雲を背負う青。"],
+["Mintaka（δ Orionis）","三つ星の西端、天の赤道に座す門。"],["Bellatrix（γ Orionis）","巨人の左肩、女戦士の青い灯。"],
+["Saiph（κ Orionis）","巨人の右膝、静かに剣を支える青。"],["Meissa（λ Orionis）","巨人の頭頂、環状星雲に囲まれた芯。"],
+["Deneb（α Cygni）","白鳥の尾、2000光年の彼方の超巨星。"],["Albireo（β Cygni）","金と青の二重星、白鳥の嘴の対比。"],
+["Polaris（α Ursae Minoris）","北の軸。すべての回転の中心に立つ星。"],["Dubhe（α Ursae Majoris）","北斗の器の口、橙の巨星。"],
+["Merak（β Ursae Majoris）","北極を指す二星のひとつ、白の標識。"],["Phecda（γ Ursae Majoris）","北斗の器の底、太腿にあたる星。"],
+["Megrez（δ Ursae Majoris）","器と柄の結節点、最も静かな一星。"],["Alioth（ε Ursae Majoris）","柄の中ほど、磁場を帯びた白星。"],
+["Mizar（ζ Ursae Majoris）","肉眼で割れる二重星、観測の試金石。"],["Alkaid（η Ursae Majoris）","北斗の柄の末端、青白い終端子。"],
+["Algol（β Persei）","瞬きする魔星。食のたび光を落とす眼。"],["Mirfak（α Persei）","ペルセウスの脇腹、黄白の超巨星。"],
+["Hamal（α Arietis）","牡羊の額、春分点を過ぎた橙の標。"],["Caph（β Cassiopeiae）","Wの端、脈動する白の角。"],
+["Schedar（α Cassiopeiae）","女王の胸、橙に染まる巨星。"],["Alpheratz（α Andromedae）","ペガススと鎖を分かつ、共有の頭頂。"],
+["Mirach（β Andromedae）","鎖の腰、赤く静かな巨星。"],["Almach（γ Andromedae）","金と青に割れる、鎖の足先の二重星。"],
+["Thuban（α Draconis）","かつての北極星。軸を譲り、今も竜の尾に残る。"],["Kochab（β Ursae Minoris）","小熊の肩、北の守りの橙星。"],
+["Rasalhague（α Ophiuchi）","蛇遣いの頭頂、高速回転で扁平な白星。"],["Antares（α Scorpii）","脈動の深奥で燃え続ける、赤色超巨星の心臓。"],
+["Lesath（υ Scorpii）","毒針の傍ら、青白く寄り添う星。"],["Graffias（β Scorpii）","蠍の爪、多重星の束ねられた刃。"],
+["Fomalhaut（α Piscis Austrini）","南の魚の口、塵の環を抱く孤高の一星。"],["Markab（α Pegasi）","天馬の鞍、白く安定した巨星。"],
+["Scheat（β Pegasi）","天馬の前脚、赤く脈動する巨星。"],["Algenib（γ Pegasi）","天馬の翼の付け根、青い脈動星。"],
+["Deneb Kaitos（β Ceti）","海の怪物の尾、橙の孤星。"],["Sheratan（β Arietis）","牡羊の角、白の連星。"],
+["Zubenelgenubi（α Librae）","南の爪、天秤に転じた旧き蠍の名残。"],["Unukalhai（α Serpentis）","蛇の首、橙の巨星の静かな圧。"],
+["Tarazed（γ Aquilae）","鷲の背、橙に重い巨星。"],["Sargas（θ Scorpii）","蠍の尾の付け根、黄白の巨星。"],
+["Kaus Borealis（λ Sagittarii）","弓の北端、蓋の上に座す橙星。"],["Al Niyat（σ Scorpii）","心臓の傍らの標識、青い多重星。"],
+["Larawag（ε Scorpii）","蠍の尾の中ほど、橙の疾走星。"],["Brachium（σ Librae）","天秤の腕、赤く沈む巨星。"],
+["Alya（θ Serpentis）","蛇の尾の先、白の二重星。"],["Sirius（α Canis Majoris）","全天最輝の特異点。網膜に焼き付く白金の閃光。"]];
+function norm(s){return (s||"").normalize("NFKC").trim().toLowerCase()}
+function fnv(str){var h=2166136261;var bytes=unescape(encodeURIComponent(str));for(var i=0;i<bytes.length;i++){h^=bytes.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function sub(t){return t.replace(/0/g,"₀").replace(/1/g,"₁").replace(/2/g,"₂").replace(/3/g,"₃").replace(/4/g,"₄").replace(/5/g,"₅").replace(/6/g,"₆").replace(/7/g,"₇").replace(/8/g,"₈").replace(/9/g,"₉")}
+var sel={phase:-1,effect:-1,body:-1,num:-1,digit:-1,color:-1};
+function chips(id,items,key,render){
+ var box=document.getElementById(id);
+ items.forEach(function(it,i){
+  var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=render(it,i);
+  b.addEventListener("click",function(){sel[key]=i;var cs=box.children;for(var j=0;j<cs.length;j++)cs[j].classList.toggle("on",j===i)});
+  box.appendChild(b);
+ });
+}
+chips("d-phase",PHASE,"phase",function(it){return it.v});
+chips("d-effect",EFFECT,"effect",function(it){return it.v});
+chips("d-body",BODY,"body",function(it){return it.v});
+chips("d-num",[3,6,9],"num",function(it){return String(it)});
+chips("d-digit",[0,1,2,3,4,5,6,7,8,9],"digit",function(it){return String(it)});
+var swBox=document.getElementById("d-color");
+COLORS.forEach(function(it,i){
+ var b=document.createElement("button");b.type="button";b.className="sw";b.style.background=it.c;b.title=it.v;b.setAttribute("aria-label",it.v);
+ b.addEventListener("click",function(){sel.color=i;var cs=swBox.children;for(var j=0;j<cs.length;j++)cs[j].classList.toggle("on",j===i)});
+ swBox.appendChild(b);
+});
+function molSVG(bits,seed){
+ var cx=75,cy=75,R=38,pts=[];
+ for(var i=0;i<6;i++){var a=Math.PI/3*i-Math.PI/2;pts.push([cx+R*Math.cos(a),cy+R*Math.sin(a)])}
+ var s='<svg width="150" height="150" viewBox="0 0 150 150" aria-hidden="true">';
+ s+='<polygon points="'+pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" ")+'" fill="none" stroke="#a678ff" stroke-width="0.8" opacity="0.85"/>';
+ s+='<circle cx="'+cx+'" cy="'+cy+'" r="17" fill="none" stroke="#3d8bff" stroke-width="0.7" opacity="0.8"/>';
+ for(var j=0;j<6;j++){
+  var a2=Math.PI/3*j-Math.PI/2,len=bits[j]===1?26:14,r2=bits[j]===1?3:2;
+  var x1=cx+R*Math.cos(a2),y1=cy+R*Math.sin(a2),x2=cx+(R+len)*Math.cos(a2),y2=cy+(R+len)*Math.sin(a2);
+  s+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="#3d8bff" stroke-width="0.7"/>';
+  s+='<circle cx="'+x2.toFixed(1)+'" cy="'+y2.toFixed(1)+'" r="'+r2+'" fill="'+(bits[j]===1?"#3d8bff":"#55555e")+'"/>';
+ }
+ s+='<circle cx="'+cx+'" cy="'+cy+'" r="1.8" fill="#f2f2ee"/></svg>';
+ return s;
+}
+var lastText="";
+document.getElementById("d-go").addEventListener("click",function(){
+ var err=document.getElementById("d-err");
+ var name=document.getElementById("d-name").value;
+ var nname=norm(name);
+ if(!nname){err.textContent="観測者の名が置かれていない。";return}
+ if(sel.phase<0||sel.effect<0||sel.body<0||sel.num<0||sel.digit<0){err.textContent="座標が揃っていない。6つすべてを置け。";return}
+ var colorBit,colorName;
+ var free=norm(document.getElementById("d-colorfree").value);
+ if(sel.color>=0){colorBit=COLORS[sel.color].bit;colorName=COLORS[sel.color].v}
+ else if(free){colorBit=fnv(free)%2;colorName=document.getElementById("d-colorfree").value.trim()}
+ else{err.textContent="今夜の色が置かれていない。";return}
+ err.textContent="";
+ var h=fnv(nname);
+ var ph=PHASE[sel.phase],ef=EFFECT[sel.effect],bd=BODY[sel.body];
+ var num=[3,6,9][sel.num],dig=sel.digit;
+ var bits=[h%2,ph.bit,ef.bit,bd.bit,(num+dig)%2,colorBit];
+ var code=bits.join("");
+ var idx=parseInt(code,2);
+ var checksum=("0"+(h%256).toString(16).toUpperCase()).slice(-2);
+ var stereo=(num===3?"3R":(num===6?"6S":"9Z"))+"-"+dig;
+ var formula="C17H19"+ph.skel+ef.chain;
+ var formulaDisp=sub("C17H19"+ph.skel)+ef.chain+" ["+bd.pos+"・"+stereo+"]";
+ var desc="不変のC17H19核の"+bd.pos.replace("位","")+"位に"+ph.skelName+"と"+ef.chainName+"を接続した構造。"+bd.v+"の位相で静かに屈折する。";
+ var star=STARS[idx];
+ var effectText=bd.v+"に溜まった"+ph.meta+"を、"+ph.short+"が静かに解体する。"+num+"拍の呼吸とともに"+ef.v+"が定着し、"+colorName+"の残光だけが視界の縁に残る。";
+ document.getElementById("rx-code").textContent=code+" :: #"+checksum;
+ document.getElementById("rx-dots").textContent=bits.map(function(b){return b===1?"●":"○"}).join("");
+ document.getElementById("rx-svg").innerHTML=molSVG(bits,h);
+ document.getElementById("rx-formula").textContent=formulaDisp;
+ document.getElementById("rx-desc").textContent=desc;
+ document.getElementById("rx-star").innerHTML="対応星：<span></span>";
+ document.getElementById("rx-star").querySelector("span").textContent=star[0]+" — "+star[1];
+ document.getElementById("rx-effect").textContent=effectText;
+ document.getElementById("rx-hidden").textContent="副作用：第██位相を越えた先で、██████ が起きる。――この先の1行は、円環の内側でしか読めない。";
+ /* 再観測プロトコル */
+ var re="",key="c17h19-diagnosis",rec=null;
+ try{rec=JSON.parse(localStorage.getItem(key)||"null")}catch(e){}
+ if(rec&&rec.nameHash===h){
+  rec.count=(rec.count||1)+1;
+  if(rec.code===code){re="再観測を確認（第"+rec.count+"回）。あなたのコード ["+code+"] は変わらない。"}
+  else{re="表層位相の揺らぎを検知。だが基準核の初回刻印は ["+rec.code+"] に固定されている。"}
+ }else{
+  rec={nameHash:h,code:code,count:1};
+ }
+ try{localStorage.setItem(key,JSON.stringify(rec))}catch(e){}
+ document.getElementById("rx-re").textContent=re;
+ lastText="MØRPHIA お薬診断 // 医療コード "+code+" :: #"+checksum+"｜"+formula+"｜対応星："+star[0]+"｜「副作用の続きは円環の内側で。」";
+ var rx=document.getElementById("rx");
+ rx.classList.remove("show");void rx.offsetWidth;rx.classList.add("show");
+ rx.scrollIntoView({behavior:"smooth",block:"center"});
+});
+document.getElementById("rx-copy").addEventListener("click",function(){
+ if(!lastText)return;
+ var btn=this;
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(function(){btn.textContent="複写した"},function(){btn.textContent="複写に失敗"})}
+});
+})();
+</script>
 <script>
 (function(){
 "use strict";
