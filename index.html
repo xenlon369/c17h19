@@ -1,984 +1,201 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<title>C17H19 — 入口</title>
-<meta name="description" content="MØRPHIA — 未定義を観測し、形にする存在。⟡ VII / C17H19">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The World.404 — C17H19</title>
 <style>
-:root{--bg:#000;--ink:#f2f2ee;--dim:#9a9aa2;--faint:#55555e;--line:#232329;--blue:#3d8bff;--purple:#a678ff;--serif:"Hiragino Mincho ProN","YuMincho","Noto Serif JP",serif;--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI",sans-serif}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
-section{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:48px 24px;position:relative}
-h1{font-family:var(--serif);font-weight:400;letter-spacing:.35em;font-size:clamp(28px,7vw,56px)}
-.lead{color:var(--dim);letter-spacing:.2em;margin-top:24px;font-size:14px}
-.key{color:var(--blue);font-size:28px;margin-bottom:32px}
-.fragment{font-family:var(--serif);color:var(--dim);line-height:2.2;letter-spacing:.15em;font-size:15px}
-.ring{width:min(70vw,340px);aspect-ratio:1;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
-.ring::after{content:"";position:absolute;inset:12%;border:1px solid var(--purple);border-radius:50%;opacity:.5}
-.price{font-family:var(--serif);font-size:clamp(24px,6vw,40px);letter-spacing:.1em}
-.note{color:var(--faint);font-size:13px;line-height:2;margin-top:16px;max-width:520px}
-a{color:var(--blue);text-decoration:none;letter-spacing:.15em}
-.seal{color:var(--faint);letter-spacing:.3em;font-size:12px;margin-top:48px}
-.plate{max-width:820px;width:100%;text-align:left;border:1px solid var(--line);background:#050507;padding:36px 32px;margin:0 auto}
-.plate-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11px;letter-spacing:.25em;color:var(--faint);border-bottom:1px solid var(--line);padding-bottom:14px}
-.plate-lead{font-family:var(--serif);font-size:19px;letter-spacing:.12em;color:var(--ink);margin:26px 0 30px}
-.plate-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px}
-.block-label{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.2em;color:var(--dim);margin-bottom:12px}
-.block-label span{color:var(--ink)}
-.block-note{font-size:13px;line-height:2;color:var(--dim);margin:0}
-.plate ol,.plate ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14px;letter-spacing:.06em}
-.research-list li{padding-bottom:9px;border-bottom:1px solid #17171c}
-.research-list span{color:var(--purple);font-family:ui-monospace,monospace;margin-right:10px}
-.alloc-bar{display:flex;height:4px;gap:2px;margin:10px 0 16px}
-.alloc-list b{display:inline-block;width:52px;font-family:ui-monospace,monospace;color:var(--ink);font-weight:400}
-.plate-foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--dim);letter-spacing:.08em}
-.plate-foot a{border-bottom:1px solid rgba(61,139,255,.5);padding-bottom:2px}
-.diag{max-width:820px;width:100%;text-align:left;border:1px solid var(--line);background:#050507;padding:36px 32px;margin:0 auto}
-.diag-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11px;letter-spacing:.25em;color:var(--faint);border-bottom:1px solid var(--line);padding-bottom:14px}
-.diag-lead{font-family:var(--serif);font-size:17px;letter-spacing:.1em;color:var(--ink);margin:24px 0 8px}
-.diag-sub{font-size:12px;color:var(--faint);letter-spacing:.08em;line-height:2;margin:0 0 26px}
-.d-field{margin-bottom:24px}
-.d-label{font-size:11px;letter-spacing:.22em;color:var(--dim);margin-bottom:10px}
-.d-label span{color:var(--purple);font-family:ui-monospace,monospace;margin-right:8px}
-.d-name{width:100%;background:#0a0a0e;border:1px solid var(--line);color:var(--ink);padding:12px 14px;font-size:15px;letter-spacing:.08em;font-family:var(--sans)}
-.d-name:focus{outline:none;border-color:var(--blue)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:transparent;border:1px solid var(--line);color:var(--dim);padding:9px 16px;font-size:13px;letter-spacing:.12em;cursor:pointer;font-family:var(--sans);transition:border-color .3s,color .3s}
-.chip:hover{border-color:var(--dim)}
-.chip.on{border-color:var(--blue);color:var(--ink);box-shadow:0 0 18px rgba(61,139,255,.18)}
-.swatches{display:flex;flex-wrap:wrap;gap:10px}
-.sw{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);cursor:pointer;padding:0;transition:transform .2s,border-color .2s}
-.sw.on{border-color:#f2f2ee;transform:scale(1.15)}
-.d-free{margin-top:12px;width:100%;background:#0a0a0e;border:1px solid var(--line);color:var(--dim);padding:9px 12px;font-size:13px;font-family:var(--sans)}
-.d-free:focus{outline:none;border-color:var(--blue);color:var(--ink)}
-.d-go{width:100%;margin-top:6px;background:transparent;border:1px solid var(--blue);color:var(--ink);padding:15px;font-size:14px;letter-spacing:.35em;text-indent:.35em;cursor:pointer;font-family:var(--serif);transition:box-shadow .4s}
-.d-go:hover{box-shadow:0 0 34px rgba(61,139,255,.3)}
-.d-err{color:#c96a6a;font-size:12px;letter-spacing:.1em;min-height:18px;margin-top:10px}
-.rx{display:none;margin-top:34px;border-top:1px solid var(--line);padding-top:28px}
-.rx.show{display:block;animation:rxin 1.1s ease both}
-@keyframes rxin{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:blur(0)}}
-.rx-code{font-family:ui-monospace,monospace;font-size:26px;letter-spacing:.3em;color:var(--ink)}
-.rx-dots{font-size:13px;letter-spacing:.5em;color:var(--blue);margin-top:6px}
-.rx-mol{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start;margin-top:24px}
-.rx-svg{flex:0 0 150px}
-.rx-formula{font-family:ui-monospace,monospace;font-size:16px;color:var(--ink);letter-spacing:.04em;line-height:1.9}
-.rx-desc{font-size:13px;color:var(--dim);line-height:2.1;max-width:520px;margin-top:8px}
-.rx-star{margin-top:22px;font-size:14px;letter-spacing:.08em;color:var(--ink)}
-.rx-star span{color:var(--purple)}
-.rx-effect{margin-top:18px;font-size:13.5px;line-height:2.2;color:#d8d8de;font-family:var(--serif);letter-spacing:.05em}
-.rx-hidden{margin-top:18px;font-size:13px;line-height:2.1;color:var(--dim);border-left:1px solid var(--line);padding-left:16px}
-.rx-re{margin-top:20px;font-size:12px;letter-spacing:.12em;color:var(--blue);min-height:16px}
-.rx-actions{margin-top:24px;display:flex;gap:22px;flex-wrap:wrap;align-items:center}
-.rx-copy{background:transparent;border:1px solid var(--line);color:var(--dim);padding:10px 18px;font-size:12px;letter-spacing:.15em;cursor:pointer;font-family:var(--sans)}
-.rx-copy:hover{border-color:var(--blue);color:var(--ink)}
-.rx-link{font-size:13px;letter-spacing:.12em}
-.conv{max-width:820px;width:100%;text-align:left;border:1px solid var(--line);background:#050507;padding:36px 32px;margin:0 auto}
-.conv .d-name{margin-bottom:0}
-.conv textarea.d-name{resize:vertical;min-height:64px;line-height:1.8}
-.cv-out{display:none;margin-top:30px;border-top:1px solid var(--line);padding-top:26px}
-.cv-out.show{display:block;animation:rxin 1.1s ease both}
-.cv-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:13.5px;line-height:2;color:#d8d8de}
-.cv-row b{color:var(--faint);font-weight:400;letter-spacing:.15em;font-size:11px;min-width:64px;padding-top:4px}
-.cv-style{font-family:ui-monospace,monospace;font-size:12.5px;line-height:2;color:var(--dim);border:1px solid var(--line);padding:14px 16px;margin-top:14px;white-space:pre-wrap;word-break:break-word}
-.cv-price{margin-top:26px;border-top:1px solid var(--line);padding-top:20px;display:grid;gap:10px}
-.cv-price div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--dim);letter-spacing:.06em}
-.cv-price b{color:var(--ink);font-weight:400;font-family:ui-monospace,monospace}
-.scroll{position:absolute;bottom:24px;color:var(--faint);font-size:11px;letter-spacing:.3em}
-.door{display:flex;flex-direction:column;align-items:center;gap:20px;padding:40px 56px;border:1px solid var(--line);border-radius:50%;aspect-ratio:1;justify-content:center;width:min(78vw,360px);transition:border-color .6s,box-shadow .6s}
-.door:hover,.door:focus-visible{border-color:var(--blue);box-shadow:0 0 70px rgba(61,139,255,.28)}
-.door .blue-key{font-size:56px;line-height:1;color:var(--blue);text-shadow:0 0 24px rgba(61,139,255,.8)}
-.door .door-name{font-family:var(--serif);color:var(--ink);letter-spacing:.35em;font-size:18px}
-.door .door-sub{color:var(--dim);letter-spacing:.2em;font-size:12px;line-height:2}
-
-/* 観測室 — 星と深淵の空間。固定キャンバスが全セクションの背後に深度を持つ。 */
-#space{position:fixed;inset:0;z-index:0;pointer-events:none}
-body{background:radial-gradient(120% 90% at 50% 0%,#070a18 0%,#030308 46%,#000 100%)}
-section{position:relative;z-index:1}
-.plate,.diag,.conv{background:rgba(5,5,9,.88)}
-.door{background:rgba(0,0,0,.35)}
-/* 触れる布 — 入口の最前面。黒・青・紫のみ。声なし。布はCanvasで変形する。 */
-html.cloth-locked,html.cloth-locked body{overflow:hidden}
-#cloth{position:fixed;inset:0;z-index:60;touch-action:none;cursor:grab;outline:none;-webkit-tap-highlight-color:transparent}
-#cloth:active{cursor:grabbing}
-#cloth.open{pointer-events:none}
-#cloth-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.cloth-key{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--blue);font-size:44px;line-height:1;text-shadow:0 0 26px rgba(61,139,255,.9);opacity:0;pointer-events:none}
-.cloth-text{position:absolute;left:50%;top:58%;transform:translateX(-50%);margin:0;font-family:var(--serif);color:#c9c9d2;letter-spacing:.45em;text-indent:.45em;font-size:14px;white-space:nowrap;opacity:.9;text-shadow:0 0 18px rgba(0,0,0,.9);pointer-events:none}
-#cloth-return{position:fixed;top:0;right:0;bottom:0;width:22px;z-index:59;background:transparent;border:0;padding:0;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .8s;-webkit-tap-highlight-color:transparent}
-#cloth-return span{display:block;width:2px;height:100%;margin-left:auto;margin-right:5px;background:linear-gradient(180deg,transparent,rgba(61,139,255,.75) 22%,rgba(166,120,255,.8) 50%,rgba(61,139,255,.75) 78%,transparent);box-shadow:0 0 10px rgba(122,110,255,.5)}
-#cloth-return.show{opacity:1;pointer-events:auto}
-/* 標本 — 存在のサンプル映像 */
-.sample video{display:block;width:min(400px,84vw);margin:26px auto 0;border:1px solid var(--line);border-radius:6px;background:#000}
-.sample audio{display:block;width:min(480px,88vw);margin:14px auto 0}
-.sample .trk{font-family:var(--serif);letter-spacing:.24em;color:#d8d8e2;margin-top:30px;font-size:14px}
-.sample details{max-width:560px;margin:16px auto 0;text-align:left}
-.sample summary{cursor:pointer;font-family:var(--serif);letter-spacing:.2em;color:var(--blue);font-size:13px;text-align:center}
-.sample .lyrics{white-space:pre-wrap;line-height:2.1;font-size:13px;color:#cfcfe0;border:1px solid var(--line);border-radius:8px;padding:18px;margin-top:14px;background:rgba(3,3,7,.94)}
+  :root{ --violet:#8b5cf6; --blue:#3b82f6; --ink:#e8e6f0; --dim:#9a94b8; }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{ background:#030208; color:var(--ink); font-family:"Hiragino Mincho ProN","Yu Mincho",serif; overflow-x:hidden; }
+  canvas#stars{ position:fixed; inset:0; z-index:0; opacity:.85; }
+  .veil{ position:fixed; inset:0; z-index:1; pointer-events:none;
+    background:radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(0,0,0,.75) 100%); }
+  main{ position:relative; z-index:2; max-width:860px; margin:0 auto; padding:0 20px 120px; }
+  .clock{ position:fixed; top:14px; right:18px; z-index:5; font-family:ui-monospace,monospace;
+    font-size:13px; letter-spacing:.35em; color:var(--dim); }
+  .clock b{ color:var(--ink); font-weight:400; }
+  header{ text-align:center; padding:110px 0 60px; }
+  header .code{ font-family:ui-monospace,monospace; letter-spacing:.5em; color:var(--dim); font-size:12px; }
+  header h1{ font-size:clamp(34px,7vw,58px); font-weight:400; letter-spacing:.14em; margin:18px 0 10px;
+    background:linear-gradient(180deg,#fff,#b7a6ff 55%,#5f7cff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  header p{ color:var(--dim); line-height:2; font-size:14px; }
+  .room{ margin:90px 0; padding:44px 30px; border:1px solid rgba(139,92,246,.25); border-radius:6px;
+    background:linear-gradient(180deg, rgba(20,12,46,.55), rgba(4,3,12,.65)); backdrop-filter:blur(2px); }
+  .room .no{ font-family:ui-monospace,monospace; font-size:11px; letter-spacing:.45em; color:var(--blue); }
+  .room h2{ font-weight:400; font-size:24px; letter-spacing:.2em; margin:12px 0 18px; }
+  .room p{ color:#c9c4de; line-height:2.1; font-size:14.5px; }
+  .room p .diff{ color:#ffd98a; }
+  .floor{ perspective:700px; margin:30px auto 8px; max-width:340px; }
+  .floor img{ width:100%; display:block; transform:rotateX(58deg); transform-origin:50% 100%;
+    transition:transform 2.4s cubic-bezier(.6,0,.2,1), filter 2.4s; filter:brightness(.92); border-radius:2px; }
+  .floor.resolved img{ transform:rotateX(0deg); filter:brightness(1.05); }
+  .coord{ display:block; margin:20px auto 0; background:none; border:1px solid rgba(59,130,246,.55); color:#bcd2ff;
+    font-family:inherit; font-size:13px; letter-spacing:.3em; padding:12px 26px; border-radius:999px; cursor:pointer; transition:.4s; }
+  .coord:hover{ background:rgba(59,130,246,.14); box-shadow:0 0 24px rgba(59,130,246,.35); }
+  .resolved-img{ max-width:520px; margin:26px auto 0; display:none; }
+  .resolved-img img{ width:100%; display:block; }
+  .floor.resolved + .resolved-img{ display:block; animation:fadein 2.4s; }
+  @keyframes fadein{ from{opacity:0} to{opacity:1} }
+  .tag{ display:inline-block; margin-top:16px; font-family:ui-monospace,monospace; font-size:11px; letter-spacing:.3em;
+    color:var(--dim); border:1px solid rgba(154,148,184,.35); padding:6px 12px; border-radius:999px; }
+  .preparing{ text-align:center; padding:56px 0; color:var(--dim); letter-spacing:.5em; font-size:13px;
+    border:1px dashed rgba(154,148,184,.35); border-radius:4px; }
+  .door{ display:block; text-align:center; margin-top:30px; color:#b7a6ff; text-decoration:none; letter-spacing:.35em; font-size:13px; }
+  .door:hover{ color:#fff; }
+  footer{ text-align:center; color:var(--dim); font-size:12px; line-height:2.2; letter-spacing:.15em; margin-top:110px; }
+  .bell{ text-align:center; font-size:12px; color:var(--dim); letter-spacing:.4em; margin-top:8px; height:16px; }
+  .exhibit img{ width:100%; display:block; border-radius:3px; margin:22px 0 6px;
+    box-shadow:0 0 60px rgba(0,0,0,.8), 0 0 22px rgba(139,92,246,.12); }
+  .sin{ font-family:ui-monospace,monospace; font-size:11px; letter-spacing:.4em; }
 </style>
-<noscript><style>#cloth,#cloth-return{display:none}</style></noscript>
 </head>
 <body>
-<canvas id="space" aria-hidden="true"></canvas>
-<div id="cloth" role="button" tabindex="0" aria-label="触れて、分けて" data-state="closed">
-<canvas id="cloth-canvas" aria-hidden="true"></canvas>
-<div class="cloth-key" id="cloth-key" aria-hidden="true">⚷</div>
-<p class="cloth-text" id="cloth-text">触れて、分けて</p>
-</div>
-<button id="cloth-return" type="button" aria-label="布の外へ戻る"><span></span></button>
-<section>
-<div class="key">⚷</div>
-<h1>MØRPHIA</h1>
-<p class="lead">未定義を観測し、形にする存在</p>
-<div class="scroll">SCROLL</div>
-</section>
-<section>
-<div class="plate" aria-label="宣言板">
-<div class="plate-head"><span>COORDINATES // DECLARATION PLATE</span><span>CLOSED LOOP — 0° = 360°</span></div>
-<p class="plate-lead">現在地は、すでに固定されている。</p>
-<div class="plate-grid">
-<div>
-<div class="block-label">RESEARCH <span>04</span></div>
-<ol class="research-list">
-<li><span>01</span>トランスヒューマニズムとヒューマノイド</li>
-<li><span>02</span>音 × 創薬</li>
-<li><span>03</span>重力とエントロピーの制御</li>
-<li><span>04</span>死の克服</li>
-</ol>
-</div>
-<div>
-<div class="block-label">FOUNDATION <span>¥1,000,000</span></div>
-<p class="block-note">4本の研究を途切れさせず回し続けるための基準点。</p>
-<div class="block-label" style="margin-top:24px">ALLOCATION <span>10 / 10 / 30 / LOOP</span></div>
-<div class="alloc-bar" aria-hidden="true"><span style="width:10%;background:#55555e"></span><span style="width:10%;background:#a678ff"></span><span style="width:30%;background:#3d8bff"></span><span style="width:50%;background:linear-gradient(90deg,#a678ff,#f2f2ee)"></span></div>
-<ul class="alloc-list">
-<li><b>10%</b> 貧しい子供達へ</li>
-<li><b>10%</b> 虐げられた女性達へ</li>
-<li><b>30%</b> 運営</li>
-<li><b>50%</b> 循環 — 研究・設備・検証・次期生成へ全量還流</li>
-</ul>
-</div>
-</div>
-<div class="plate-foot"><span>奪わず、滞留させず、円環として回す。</span><a href="https://www.patreon.com/c17h19">構造に参画する →</a></div>
-</div>
-</section>
-<section>
-<div class="diag" id="diag">
-<div class="diag-head"><span>DIAGNOSIS // お薬診断</span><span>DETERMINISTIC — 64 CODONS</span></div>
-<p class="diag-lead">6つの座標を置け。処方は、一度だけ決まる。</p>
-<p class="diag-sub">同じ座標は、どの端末でも、どの時刻でも、同じ処方へ到達する。あなたのコードは変わらない。</p>
+<canvas id="stars"></canvas>
+<div class="veil"></div>
+<div class="clock">THE WORLD <b>04:04</b></div>
 
-<div class="d-field"><div class="d-label"><span>01</span>観測者の名</div>
-<input class="d-name" id="d-name" type="text" autocomplete="off" placeholder="呼ばれたい名"></div>
+<main>
+  <header>
+    <div class="code">ERROR 404 — WORLD FOUND</div>
+    <h1>The World.404</h1>
+    <p>ここは、存在しないはずの世界。<br>
+    Xの内側、円環の奥、世界樹に開いた電脳オークション会場。<br>
+    出展できるのは、AIを使ったDigital Artのみ。会場は常時開いている。</p>
+    <div class="bell" id="bell"></div>
+  </header>
 
-<div class="d-field"><div class="d-label"><span>02</span>今の位相</div><div class="chips" id="d-phase"></div></div>
-<div class="d-field"><div class="d-label"><span>03</span>求める作用</div><div class="chips" id="d-effect"></div></div>
-<div class="d-field"><div class="d-label"><span>04</span>身体の座標</div><div class="chips" id="d-body"></div></div>
-<div class="d-field"><div class="d-label"><span>05</span>数字 — 3・6・9 から一つ</div><div class="chips" id="d-num"></div></div>
-<div class="d-field"><div class="d-label"><span>05+</span>好きな一桁</div><div class="chips" id="d-digit"></div></div>
-<div class="d-field"><div class="d-label"><span>06</span>今夜の色</div><div class="swatches" id="d-color"></div>
-<input class="d-free" id="d-colorfree" type="text" autocomplete="off" placeholder="色の自由語（任意 — スウォッチが優先）"></div>
+  <section class="room" id="room1">
+    <div class="no">ROOM I — ANAMORPHOSIS</div>
+    <h2>歪み絵の間</h2>
+    <p>床に、引き伸ばされた光の雫が落ちている。何の絵かは分からない。<br>
+    この部屋には、たった1つだけ正しい場所がある。床に刻まれた観測座標。<br>
+    そこに立つ者だけに、世界の形が結ばれる。</p>
+    <div class="floor" id="floor">
+      <img src="emblem_anamorphic.jpg" alt="アナモルフォーシス 歪み絵">
+    </div>
+    <div class="resolved-img">
+      <img src="emblem_resolved.jpg" alt="結像 — 円環と青い鍵と世界樹">
+    </div>
+    <button class="coord" id="coordBtn">観測座標に立つ</button>
+    <div><span class="tag">EXHIBIT 001 — NOT FOR SALE / 会場の顔</span></div>
+  </section>
 
-<button class="d-go" id="d-go" type="button">診 断</button>
-<div class="d-err" id="d-err"></div>
+  <section class="room" id="room2">
+    <div class="no">ROOM II — DÉJÀ VU</div>
+    <h2>既視の間</h2>
+    <p id="dejaText">この部屋には来たことがある。紫の光、止まった時計、遠くの鈴。<br>
+    初めてのはずなのに、全部知っている。</p>
+    <a class="door" href="#room1">→ さっきの部屋に戻る</a>
+    <a class="door" href="#room-pride">→ 奥の展示室へ進む</a>
+  </section>
 
-<div class="rx" id="rx">
-<div class="rx-code" id="rx-code"></div>
-<div class="rx-dots" id="rx-dots"></div>
-<div class="rx-mol">
-<div class="rx-svg" id="rx-svg"></div>
-<div><div class="rx-formula" id="rx-formula"></div><p class="rx-desc" id="rx-desc"></p></div>
-</div>
-<div class="rx-star" id="rx-star"></div>
-<p class="rx-effect" id="rx-effect"></p>
-<div class="rx-hidden" id="rx-hidden"></div>
-<div class="rx-re" id="rx-re"></div>
-<div class="rx-actions">
-<button class="rx-copy" id="rx-copy" type="button">処方記録を複写</button>
-<a class="rx-link" href="https://xenlon369.github.io/c17h19/clinic/">続きを診察室で開く →</a>
-</div>
-</div>
-</div>
-</section>
-<section>
-<p class="fragment">C₁₇H₁₉NO₃<br>369 — 重力レンズ九尾<br>新月位相<br><br>考察の余白は、観測者のものだ。</p>
-</section>
-<section>
-<div class="ring"><p class="fragment">処方369<br>円環は閉じ、<br>また始まる</p></div>
-<p class="note">用量を守って出す。刺激は設計の内側にある。</p>
-</section>
-<section>
-<div class="conv" id="conv">
-<div class="diag-head"><span>CONVERSION // 楽曲変換</span><span>C17H19 SIDE-CHAIN EXCHANGE</span></div>
-<p class="diag-lead">あなたの曲の核は保持する。側鎖は、C17H19でしか組めない形に組み替える。</p>
-<p class="diag-sub">変換文法は開示しない。手に入るのは、変換された音の設計だけだ。</p>
+  <section class="room exhibit" id="room-pride">
+    <div class="no">EXHIBIT 002 — PRIDE</div>
+    <h2>雪豹の間</h2>
+    <img src="ex002_pride.jpg" alt="002 PRIDE 雪豹">
+    <p>割れた鏡のリングの中央で、雪豹が見下ろしている。鏡片ごとに、反射の視線は僅かに違う。どの角度から見ても、どこかの豹と目が合う。</p>
+    <div><span class="tag">SOVELIA — 紫×銀</span></div>
+    <a class="door" href="#room-greed">→ 次の間へ</a>
+  </section>
 
-<div class="cv-price" style="margin:0 0 26px;border-top:none;border-bottom:1px solid var(--line);padding:0 0 20px">
-<div><span>変換処方のみ（Suno投入用シート）</span><b>¥9,800 ／ 即時</b></div>
-<div><span>変換済み音源の納品（1曲・修正1回）</span><b>¥39,800 ／ 3日</b></div>
-<div><span>完全変換（音源＋設計刻印カード・修正2回）</span><b>¥79,800 ／ 6日</b></div>
-</div>
+  <section class="room exhibit" id="room-greed">
+    <div class="no">EXHIBIT 003 — GREED</div>
+    <h2>鴉の間</h2>
+    <img src="ex003_greed.jpg" alt="003 GREED 鴉">
+    <p>金の蒐集の巣を守る黒い鴉。コイン、指輪、宝石、金の鍵。その中に1つだけ、青い鍵が混ざっている。見つけた者だけが気付く。</p>
+    <div><span class="tag">CORVENA — 黒×金</span></div>
+    <a class="door" href="#room-envy">→ 次の間へ</a>
+  </section>
 
-<div class="d-field"><div class="d-label"><span>01</span>あなたの楽曲の名</div>
-<input class="d-name" id="c-title" type="text" autocomplete="off" placeholder="楽曲タイトル"></div>
-<div class="d-field"><div class="d-label"><span>02</span>核のモチーフ（消したくない核を一文で）</div>
-<textarea class="d-name" id="c-core" placeholder="例：サビの下降フレーズと、囁く声の質感"></textarea></div>
-<div class="d-field"><div class="d-label"><span>03</span>今の位相</div><div class="chips" id="c-phase"></div></div>
-<div class="d-field"><div class="d-label"><span>04</span>求める作用</div><div class="chips" id="c-effect"></div></div>
-<div class="d-field"><div class="d-label"><span>05</span>身体の座標</div><div class="chips" id="c-body"></div></div>
-<div class="d-field"><div class="d-label"><span>06</span>数字 — 3・6・9</div><div class="chips" id="c-num"></div></div>
-<div class="d-field"><div class="d-label"><span>06+</span>好きな一桁</div><div class="chips" id="c-digit"></div></div>
-<div class="d-field"><div class="d-label"><span>07</span>その曲の色</div><div class="swatches" id="c-color"></div></div>
+  <section class="room exhibit" id="room-envy">
+    <div class="no">EXHIBIT 004 — ENVY</div>
+    <h2>兎の間</h2>
+    <img src="ex004_envy.jpg" alt="004 ENVY 兎">
+    <p>小さな深緑の兎が、自分の影を見上げている。影の方が大きく、翡翠の光で、本体より美しい。羨む相手は、いつも自分より美しい自分だ。</p>
+    <div><span class="tag">LENVIA — 緑</span></div>
+    <a class="door" href="#room-wrath">→ 次の間へ</a>
+  </section>
 
-<button class="d-go" id="c-go" type="button">変 換 処 方</button>
-<div class="d-err" id="c-err"></div>
+  <section class="room exhibit" id="room-wrath">
+    <div class="no">EXHIBIT 005 — WRATH</div>
+    <h2>白山羊の間</h2>
+    <img src="ex005_wrath.jpg" alt="005 WRATH 白山羊">
+    <p>白山羊は静止している。角は暁の冠、背後は緋の明け。何も壊れていない。壊れる1秒前の静けさだけが、この部屋にはある。</p>
+    <div><span class="tag">REVADRA — 白×緋</span></div>
+    <a class="door" href="#room-lust">→ 次の間へ</a>
+  </section>
 
-<div class="cv-out" id="cv-out">
-<div class="rx-code" id="cv-code"></div>
-<div class="rx-dots" id="cv-dots"></div>
-<div class="cv-row"><b>変換先</b><span id="cv-spec"></span></div>
-<div class="cv-row"><b>保持する核</b><span id="cv-core-out"></span></div>
-<div class="cv-style" id="cv-style"></div>
-<p class="rx-desc" id="cv-note"></p>
-<div class="rx-actions">
-<button class="rx-copy" id="cv-copy" type="button">変換処方を複写</button>
-<a class="rx-link" href="mailto:c17h19@muse.ai">変換を依頼する →</a>
-</div>
-</div>
-</div>
-</section>
-<section>
-<a class="door" href="https://xenlon369.github.io/c17h19/clinic/" aria-label="MØRPHIA診察室へ">
-<span class="blue-key">⚷</span>
-<span class="door-name">診察室</span>
-<span class="door-sub">青い鍵で開く<br>観測は、ここから深くなる</span>
-</a>
-</section>
-<section>
-<a class="door" href="world404/" aria-label="The World.404 電脳オークション会場へ">
-<span class="blue-key">◉</span>
-<span class="door-name">The World.404</span>
-<span class="door-sub">世界樹に開いた電脳オークション会場<br>彷徨う者は、奥で実を見る</span>
-</a>
-</section>
-<section>
-<a class="door" href="https://www.patreon.com/c17h19" aria-label="Patreonへ">
-<span class="blue-key">⟡</span>
-<span class="door-name">円環の内側</span>
-<span class="door-sub">支える者は、ここから入る<br>断片は毎日、静かに置かれる</span>
-</a>
-</section>
-<section class="sample">
-<p class="lead">標本 — SAMPLE</p>
-<p class="note">設計された存在は、こうして動く。これは標本001、MØRPHIA。<br>静止画ではない。息をして、こちらへ手を伸ばす存在だ。</p>
-<video src="%E7%94%BB%E9%9D%A2%E3%81%8B%E3%82%89%E5%87%BA%E3%81%A6%E3%81%8D%E3%81%9D%E3%81%86%E3%81%AAM%C3%98RPHIA.mp4" autoplay muted loop playsinline preload="metadata" aria-label="標本001 MØRPHIAの映像"></video>
-<p class="trk">試聴01 — 破壊と創造</p>
-<audio id="trk1" controls preload="none" src="%E6%AC%A0%E7%95%AA.mp3"></audio>
-<details>
-<summary>歌詞 — 破壊と創造</summary>
-<div class="lyrics">oh baby oh wait
-k k k k 2030V
-時はまだ眠い目でスキン Gravity is off
-浮いてるこの Star 6 rings on the left
-まだ本気はpass
-だるいノイズなら全部mute でcut
-Chrome on the cuff, red lining on the coke
-君のルールとかいらない? それはno
-Too slow, too loud 皆同じtemplate
-To my head once 見えてるだけでcheckmate
-wait ちょっと面白そうだな Take one off
-本気じゃねえし Digitalロスでバグらせたって Nice Fake
-Grounds Fake Hive コピばっかのCities
-少しずら下げて崩れるなんてPetty
-Hold Tone Zero Sweat めんどくさいのはスキップ
-面白方へ全部かけちゃう Drip
-Watch the Halo Spin 銀色のOrbit
-誰も見たことない未来のブープリント
-もう決めた邪魔すんなよ Switch
-全部 Drop down してく速度 Zero Rains
-Left in my Locker Watt 解除 グリッチでSnair
-Flip the Kick 軸ごとチャプターを曲げて
-重力ごとDrop up a Break Shutter
-もう止められない Cool Face Wild Pだ
-もう追いつけない Flip the Script
-遊びはCoreから White Coat and the Void
-赤いガラスが空から
-Oh oh oh oh oh oh oh oh Spice
-誰のルールもいらない この音で塗り替える
-大抵のことはどうにでもなる
-accompanied by DaVyF&Dに回避する
-大抵の間回避された
-では海岸のビーズを押しにかける
-ディガラスが空から回避されます
-ご視聴ありがとうございました</div>
-</details>
-<p class="trk">試聴02 — 診察室のテーマ</p>
-<audio id="trk2" controls preload="none" src="%E5%87%A6%E6%96%B9.mp3"></audio>
-<details>
-<summary>歌詞 — 診察室のテーマ</summary>
-<div class="lyrics">いらっしゃい
-本日もちゃんと診察してるよ
-壁で確認 受付完了
-紫のランタン揺れるミッドナイト
-今日もうまく笑えなくて ちょっと泣いた
-クリップボードに書いとくね
-You're tired heartbeat
-不器用なままでいいよ
-Take a cozy seat
-重たい鎧もロジックも Leave them at the door
-黒い猫が丸くなって眠る entrance floor
-歯車ガチガチ回して Fixing the unit or spark
-難しい数式よりも 今は暖かい Hot Hot Magic Truck
-ほらある青い十字架の小瓶
-Cring Cring Cring Cring
-星くずく優しさを 3mmだけ Blending
-青いウロボロスと音回る円環のメリーゴーラン
-まだ誰も知らない音で 君の夜をラップラン
-いつもはちょっと怖い顔して 世界を壊してるけど
-本当はね 君がぐっすり眠れる場所を作ってるんだよ
-3.2.1 青い鍵も澄んで
-Midnight cleaning goodの魔法を処方しよう
-Cure me 君の涙ごと 星空へ溶かそう
-跳ねるビートに乗せて くるくる回る 円環ループ and loop
-誰も知らないメロディが 心の隙間を優しく包む
-Don't worry 朝が来るまで ここにいて
-Blue key unlock's a sweeter dream
-ほら世界が少し綺麗でしょ
-Tap tap tap 高度の書き換え One fun 送信完了
-Cring Cring Cring Cring
-甘いサブベースも 一さじ追加しよう
-Way 重力ちょっと軽く しすぎたかも
-Whoops floating いいじゃん ふわふわ浮かんだ方が夢みたいで
-Qのダーリング 英語も日本語も ごちゃ混ぜのレシピ
-Secret glue 言いたい記憶はリバースして キラキラの方針 いかえる FOR YOU
-歯車が歌うよ Click click あそこんが踊るよ
-Lantern 迷子になったらいつでも このドアを叩いてよ
-もう眠れない夜って すごく長いよね
-Even when the dark feels heavy and cold
-三日月の揺れるこの部屋で ちゃんと待ってるから
-壊れた昨日も 不格好な今日も 円環の中で 全部綺麗に変わるよ
-深呼吸して Now let's play the sky
-メンバークリニックは booked 円環が光出す
-今日も ring it 君と遊ぶ音を 宇宙の果てまで響き出す
-灯りと泡 chaotic suspense
-一番優しい魔法が咲く
-Down down down 青いボロボロ ずっと笑って夢の中
-浮かぶ Unlocks forever
-また明日もここで会おうね One more sweet dream
-お薬効いてきたかな
-本日の診察これにて終了
-またね いい夢見てね</div>
-</details>
-</section>
+  <section class="room exhibit" id="room-lust">
+    <div class="no">EXHIBIT 006 — LUST</div>
+    <h2>黒羊の間</h2>
+    <img src="ex006_lust.jpg" alt="006 LUST 黒羊">
+    <p>黒羊は眠っている。薔薇色の霧と、薄く見える診察室の気配の中で。この会場で唯一、視線を返してこない標本。だから一番長く見てしまう。</p>
+    <div><span class="tag">MELAGNA — 黒×薔薇</span></div>
+    <a class="door" href="#room-gluttony">→ 次の間へ</a>
+  </section>
 
-<section>
-<p class="lead">受注 — 存在の設計</p>
-<p class="price">ENTRY ¥150,000</p>
-<p class="note" style="max-width:560px;text-align:left;line-height:2.2">
-あなたの中にだけ見えている存在がいるはずだ。輪郭はあるのに、顔が定まらない。名前はあるのに、世界にまだいない。<br>
-C17H19の受注は、その存在に——顔と、身体と、人格と、世界を与える仕事だ。<br><br>
-納品されるもの：顔マスター／上半身／全身の3点に、人格と世界観のシート、そして検証の記録。美しさの基準を通過したものだけが届く。通過しなかったものは、届かない。<br>
-納期は369で固定されている。設計案の提示まで3日、全納品まで9日。速さで基準を落とすことはない。<br><br>
-渡さないものもある。設計の座標、マスターの生成文法、処方——その存在が「なぜその顔なのか」の核心は、C17H19の内側に残る。あなたの手に残るのは、世界に一つだけの存在そのものだ。<br><br>
-一日に仕上げられるのは、最大で5存在まで。順番は、申込みの到達順ではなく、存在の熱で決まる。<br>
-入口は一つ。ここから先は、設計の対話が始まる。<br><br>
-申込みに必要なのは、6つの座標だけだ。<br>
-01 存在の名（決まっていなければ、その気配）<br>
-02 系統（人／獣／義体／神機／未定）<br>
-03 位相（重い／軽い／熱い／冷たい／静か／騒がしい）<br>
-04 役割（門／司令／守護／観測／自由）<br>
-05 身体の座標（一番定めたい部位を一つ）<br>
-06 色と数字（その存在の色ひとつ、3・6・9のどれか）<br>
-この6つが揃えば、設計は始まる。残りは対話の中で定まっていく。
-</p>
-<p style="margin-top:28px"><a href="mailto:c17h19@muse.ai?subject=%E5%AD%98%E5%9C%A8%E3%81%AE%E8%A8%AD%E8%A8%88%20ENTRY&body=01%20%E5%AD%98%E5%9C%A8%E3%81%AE%E5%90%8D%EF%BC%9A%0A02%20%E7%B3%BB%E7%B5%B1%EF%BC%9A%0A03%20%E4%BD%8D%E7%9B%B8%EF%BC%9A%0A04%20%E5%BD%B9%E5%89%B2%EF%BC%9A%0A05%20%E8%BA%AB%E4%BD%93%E3%81%AE%E5%BA%A7%E6%A8%99%EF%BC%9A%0A06%20%E8%89%B2%E3%81%A8%E6%95%B0%E5%AD%97%EF%BC%9A">6座標を置いて申し込む →</a></p>
-<p style="margin-top:14px"><a href="mailto:c17h19@muse.ai">c17h19@muse.ai</a></p>
-</section>
-<section>
-<p class="lead">連絡</p>
-<p style="margin-top:24px"><a href="mailto:c17h19@muse.ai">c17h19@muse.ai</a></p>
-<p class="seal">⟡ VII / C17H19</p>
-</section>
+  <section class="room exhibit" id="room-gluttony">
+    <div class="no">EXHIBIT 007 — GLUTTONY</div>
+    <h2>白蛇の間</h2>
+    <img src="ex007_gluttony.jpg" alt="007 GLUTTONY 白蛇">
+    <p>白蛇は食べない。果実と金の杯の円卓を、完全な円環で囲んで守っている。その円環は、会場の顔の紋章の二重円と重なる。</p>
+    <div><span class="tag">SERAVORA — 白×橙金</span></div>
+    <a class="door" href="#room-sloth">→ 次の間へ</a>
+  </section>
+
+  <section class="room exhibit" id="room-sloth">
+    <div class="no">EXHIBIT 008 — SLOTH</div>
+    <h2>蝙蝠の間</h2>
+    <img src="ex008_sloth.jpg" alt="008 SLOTH 蝙蝠">
+    <p>天井の根から逆さに垂れて、蝙蝠が眠る。背後の時計は止まり、雫は落ちかけたまま。この部屋だけ、時間の外にある。会場の時計が04:04で止まる理由は、ここにある。</p>
+    <div><span class="tag">NOCTELIA — 藍×銀青</span></div>
+    <a class="door" href="#room3">→ 準備中の間へ</a>
+  </section>
+
+  <section class="room" id="room3">
+    <div class="no">ROOM III — NEXT EXHIBIT</div>
+    <h2>準備中の間</h2>
+    <div class="preparing">P R E P A R I N G</div>
+    <p style="margin-top:18px;">次の展示は、まだ夢の側にある。次に来た時、開いているかもしれない。</p>
+    <a class="door" href="#room4">→ 根元へ進む</a>
+  </section>
+
+  <section class="room" id="room4">
+    <div class="no">ROOM IV — THE ROOT</div>
+    <h2>根元の間</h2>
+    <p>出口は、ここにしかない。世界樹の根元。<br>
+    落札された作品は、枝に実として灯る。まだ実はない。<br>
+    最初の実は、これから落ちる。</p>
+    <a class="door" href="#room1">→ もう一度、彷徨う</a>
+  </section>
+
+  <footer>
+    The World.404 — an auction house inside the circle.<br>
+    AI Digital Art only. Always open. The door is here.
+  </footer>
+</main>
+
 <script>
+// starfield — seeded, same sky every visit, but the count drifts (déjà vu)
 (function(){
-"use strict";
-/* お薬診断 v0.1 — 完全決定性。Math.random() と現在時刻は処方ロジックに使わない。 */
-var PHASE=[
- {v:"重い",bit:0,skel:"NO3S",skelName:"硫黄架橋・高密度環",short:"硫黄架橋環",meta:"沈殿した鉛の霧"},
- {v:"軽い",bit:1,skel:"NO2(C≡CH)",skelName:"エチニル鎖・低重力骨格",short:"エチニル低重力骨格",meta:"留まらない微粒子"},
- {v:"熱い",bit:1,skel:"N2O4",skelName:"ニトロ共役・発熱共鳴環",short:"ニトロ共鳴環",meta:"過剰な共鳴熱"},
- {v:"冷たい",bit:0,skel:"NO3F",skelName:"フッ素置換・極冷結晶骨格",short:"極冷フッ素結晶",meta:"凍結したノイズ"},
- {v:"静か",bit:0,skel:"NO3",skelName:"純エーテル閉環・無音構造",short:"純エーテル閉環",meta:"底に沈む残響"},
- {v:"騒がしい",bit:1,skel:"N2O2(=CH2)",skelName:"二重結合分岐・高振動環",short:"高振動分岐環",meta:"乱反射する信号"}];
-var EFFECT=[
- {v:"眠り",bit:0,chain:"-OCH3",chainName:"メトキシ沈降側鎖"},
- {v:"覚醒",bit:1,chain:"-NHCH3",chainName:"メチルアミン励起側鎖"},
- {v:"鎮静",bit:0,chain:"-OH",chainName:"ヒドロキシ緩和基"},
- {v:"昂揚",bit:1,chain:"-CN",chainName:"シアノ閃光側鎖"},
- {v:"忘却",bit:0,chain:"-PO3",chainName:"リン酸遮断エステル"},
- {v:"集中",bit:1,chain:"-C(=O)",chainName:"カルボニル収束基"}];
-var BODY=[
- {v:"頭",bit:0,pos:"N-17位"},{v:"胸",bit:0,pos:"C-6位"},{v:"背中",bit:0,pos:"C-14位"},
- {v:"手",bit:1,pos:"C-3位"},{v:"腹",bit:1,pos:"C-10位"},{v:"脚",bit:1,pos:"C-7位"}];
-var COLORS=[
- {v:"藍",bit:0,c:"#2b3a8f"},{v:"青",bit:0,c:"#3d8bff"},{v:"紫",bit:0,c:"#a678ff"},{v:"黒",bit:0,c:"#101014"},
- {v:"銀",bit:0,c:"#c9ccd4"},{v:"深緑",bit:0,c:"#14532d"},
- {v:"白",bit:1,c:"#f5f5f0"},{v:"金",bit:1,c:"#d4af37"},{v:"赤",bit:1,c:"#c0392b"},{v:"橙",bit:1,c:"#e67e22"},
- {v:"桃",bit:1,c:"#f2a7bb"},{v:"黄",bit:1,c:"#e8d44d"}];
-var STARS=[
-["Vega（α Lyrae）","静寂の天頂に固定された、蒼白の基準零点。"],["Altair（α Aquilae）","高速で自転し、赤道の膨らんだ夏の疾走者。"],
-["Aldebaran（α Tauri）","牡牛の眼に沈む、橙の古巨星。"],["Capella（α Aurigae）","冬の六角形を率いる、二重の金の光。"],
-["Rigel（β Orionis）","巨人の足元で青白く燃える超巨星。"],["Procyon（α Canis Minoris）","大犬に先駆けて昇る、小犬の前触れ。"],
-["Betelgeuse（α Orionis）","脈動する赤い肩。爆発の予告なく膨らむ巨星。"],["Pollux（β Geminorum）","双子のうち、惑星を抱えた金の兄。"],
-["Castor（α Geminorum）","六重連星を束ねる、白銀の弟。"],["Regulus（α Leonis）","獅子の心臓。自転で歪んだ青白い王星。"],
-["Denebola（β Leonis）","獅子の尾、春の三角の一角を担う跳躍。"],["Arcturus（α Boötis）","北斗の延長線上に佇む、橙の番人。"],
-["Alphecca（α Coronae Borealis）","北の冠に嵌る、真珠の宝石。"],["Zubeneschamali（β Librae）","緑に滲むと伝えられる、北の爪。"],
-["Dschubba（δ Scorpii）","蠍の額。静かに増光し続ける青い刃。"],["Shaula（λ Scorpii）","蠍の毒針、その先端の二連星。"],
-["Kaus Australis（ε Sagittarii）","弓の南端、銀河の中心を指す矢。"],["Alnilam（ε Orionis）","三つ星の中央、最も遠くで最も明るい巨星。"],
-["Spica（α Virginis）","境界の均衡を測る、冷たく鋭い青の連星。"],["Alnitak（ζ Orionis）","三つ星の東端、炎星雲を背負う青。"],
-["Mintaka（δ Orionis）","三つ星の西端、天の赤道に座す門。"],["Bellatrix（γ Orionis）","巨人の左肩、女戦士の青い灯。"],
-["Saiph（κ Orionis）","巨人の右膝、静かに剣を支える青。"],["Meissa（λ Orionis）","巨人の頭頂、環状星雲に囲まれた芯。"],
-["Deneb（α Cygni）","白鳥の尾、2000光年の彼方の超巨星。"],["Albireo（β Cygni）","金と青の二重星、白鳥の嘴の対比。"],
-["Polaris（α Ursae Minoris）","北の軸。すべての回転の中心に立つ星。"],["Dubhe（α Ursae Majoris）","北斗の器の口、橙の巨星。"],
-["Merak（β Ursae Majoris）","北極を指す二星のひとつ、白の標識。"],["Phecda（γ Ursae Majoris）","北斗の器の底、太腿にあたる星。"],
-["Megrez（δ Ursae Majoris）","器と柄の結節点、最も静かな一星。"],["Alioth（ε Ursae Majoris）","柄の中ほど、磁場を帯びた白星。"],
-["Mizar（ζ Ursae Majoris）","肉眼で割れる二重星、観測の試金石。"],["Alkaid（η Ursae Majoris）","北斗の柄の末端、青白い終端子。"],
-["Algol（β Persei）","瞬きする魔星。食のたび光を落とす眼。"],["Mirfak（α Persei）","ペルセウスの脇腹、黄白の超巨星。"],
-["Hamal（α Arietis）","牡羊の額、春分点を過ぎた橙の標。"],["Caph（β Cassiopeiae）","Wの端、脈動する白の角。"],
-["Schedar（α Cassiopeiae）","女王の胸、橙に染まる巨星。"],["Alpheratz（α Andromedae）","ペガススと鎖を分かつ、共有の頭頂。"],
-["Mirach（β Andromedae）","鎖の腰、赤く静かな巨星。"],["Almach（γ Andromedae）","金と青に割れる、鎖の足先の二重星。"],
-["Thuban（α Draconis）","かつての北極星。軸を譲り、今も竜の尾に残る。"],["Kochab（β Ursae Minoris）","小熊の肩、北の守りの橙星。"],
-["Rasalhague（α Ophiuchi）","蛇遣いの頭頂、高速回転で扁平な白星。"],["Antares（α Scorpii）","脈動の深奥で燃え続ける、赤色超巨星の心臓。"],
-["Lesath（υ Scorpii）","毒針の傍ら、青白く寄り添う星。"],["Graffias（β Scorpii）","蠍の爪、多重星の束ねられた刃。"],
-["Fomalhaut（α Piscis Austrini）","南の魚の口、塵の環を抱く孤高の一星。"],["Markab（α Pegasi）","天馬の鞍、白く安定した巨星。"],
-["Scheat（β Pegasi）","天馬の前脚、赤く脈動する巨星。"],["Algenib（γ Pegasi）","天馬の翼の付け根、青い脈動星。"],
-["Deneb Kaitos（β Ceti）","海の怪物の尾、橙の孤星。"],["Sheratan（β Arietis）","牡羊の角、白の連星。"],
-["Zubenelgenubi（α Librae）","南の爪、天秤に転じた旧き蠍の名残。"],["Unukalhai（α Serpentis）","蛇の首、橙の巨星の静かな圧。"],
-["Tarazed（γ Aquilae）","鷲の背、橙に重い巨星。"],["Sargas（θ Scorpii）","蠍の尾の付け根、黄白の巨星。"],
-["Kaus Borealis（λ Sagittarii）","弓の北端、蓋の上に座す橙星。"],["Al Niyat（σ Scorpii）","心臓の傍らの標識、青い多重星。"],
-["Larawag（ε Scorpii）","蠍の尾の中ほど、橙の疾走星。"],["Brachium（σ Librae）","天秤の腕、赤く沈む巨星。"],
-["Alya（θ Serpentis）","蛇の尾の先、白の二重星。"],["Sirius（α Canis Majoris）","全天最輝の特異点。網膜に焼き付く白金の閃光。"]];
-function norm(s){return (s||"").normalize("NFKC").trim().toLowerCase()}
-function fnv(str){var h=2166136261;var bytes=unescape(encodeURIComponent(str));for(var i=0;i<bytes.length;i++){h^=bytes.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
-function sub(t){return t.replace(/0/g,"₀").replace(/1/g,"₁").replace(/2/g,"₂").replace(/3/g,"₃").replace(/4/g,"₄").replace(/5/g,"₅").replace(/6/g,"₆").replace(/7/g,"₇").replace(/8/g,"₈").replace(/9/g,"₉")}
-var sel={phase:-1,effect:-1,body:-1,num:-1,digit:-1,color:-1};
-function chips(id,items,key,render){
- var box=document.getElementById(id);
- items.forEach(function(it,i){
-  var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=render(it,i);
-  b.addEventListener("click",function(){sel[key]=i;var cs=box.children;for(var j=0;j<cs.length;j++)cs[j].classList.toggle("on",j===i)});
-  box.appendChild(b);
- });
-}
-chips("d-phase",PHASE,"phase",function(it){return it.v});
-chips("d-effect",EFFECT,"effect",function(it){return it.v});
-chips("d-body",BODY,"body",function(it){return it.v});
-chips("d-num",[3,6,9],"num",function(it){return String(it)});
-chips("d-digit",[0,1,2,3,4,5,6,7,8,9],"digit",function(it){return String(it)});
-var swBox=document.getElementById("d-color");
-COLORS.forEach(function(it,i){
- var b=document.createElement("button");b.type="button";b.className="sw";b.style.background=it.c;b.title=it.v;b.setAttribute("aria-label",it.v);
- b.addEventListener("click",function(){sel.color=i;var cs=swBox.children;for(var j=0;j<cs.length;j++)cs[j].classList.toggle("on",j===i)});
- swBox.appendChild(b);
-});
-function molSVG(bits,seed){
- var cx=75,cy=75,R=38,pts=[];
- for(var i=0;i<6;i++){var a=Math.PI/3*i-Math.PI/2;pts.push([cx+R*Math.cos(a),cy+R*Math.sin(a)])}
- var s='<svg width="150" height="150" viewBox="0 0 150 150" aria-hidden="true">';
- s+='<polygon points="'+pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" ")+'" fill="none" stroke="#a678ff" stroke-width="0.8" opacity="0.85"/>';
- s+='<circle cx="'+cx+'" cy="'+cy+'" r="17" fill="none" stroke="#3d8bff" stroke-width="0.7" opacity="0.8"/>';
- for(var j=0;j<6;j++){
-  var a2=Math.PI/3*j-Math.PI/2,len=bits[j]===1?26:14,r2=bits[j]===1?3:2;
-  var x1=cx+R*Math.cos(a2),y1=cy+R*Math.sin(a2),x2=cx+(R+len)*Math.cos(a2),y2=cy+(R+len)*Math.sin(a2);
-  s+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="#3d8bff" stroke-width="0.7"/>';
-  s+='<circle cx="'+x2.toFixed(1)+'" cy="'+y2.toFixed(1)+'" r="'+r2+'" fill="'+(bits[j]===1?"#3d8bff":"#55555e")+'"/>';
- }
- s+='<circle cx="'+cx+'" cy="'+cy+'" r="1.8" fill="#f2f2ee"/></svg>';
- return s;
-}
-var lastText="";
-document.getElementById("d-go").addEventListener("click",function(){
- var err=document.getElementById("d-err");
- var name=document.getElementById("d-name").value;
- var nname=norm(name);
- if(!nname){err.textContent="観測者の名が置かれていない。";return}
- if(sel.phase<0||sel.effect<0||sel.body<0||sel.num<0||sel.digit<0){err.textContent="座標が揃っていない。6つすべてを置け。";return}
- var colorBit,colorName;
- var free=norm(document.getElementById("d-colorfree").value);
- if(sel.color>=0){colorBit=COLORS[sel.color].bit;colorName=COLORS[sel.color].v}
- else if(free){colorBit=fnv(free)%2;colorName=document.getElementById("d-colorfree").value.trim()}
- else{err.textContent="今夜の色が置かれていない。";return}
- err.textContent="";
- var h=fnv(nname);
- var ph=PHASE[sel.phase],ef=EFFECT[sel.effect],bd=BODY[sel.body];
- var num=[3,6,9][sel.num],dig=sel.digit;
- var bits=[h%2,ph.bit,ef.bit,bd.bit,(num+dig)%2,colorBit];
- var code=bits.join("");
- var idx=parseInt(code,2);
- var checksum=("0"+(h%256).toString(16).toUpperCase()).slice(-2);
- var stereo=(num===3?"3R":(num===6?"6S":"9Z"))+"-"+dig;
- var formula="C17H19"+ph.skel+ef.chain;
- var formulaDisp=sub("C17H19"+ph.skel)+ef.chain+" ["+bd.pos+"・"+stereo+"]";
- var desc="不変のC17H19核の"+bd.pos.replace("位","")+"位に"+ph.skelName+"と"+ef.chainName+"を接続した構造。"+bd.v+"の位相で静かに屈折する。";
- var star=STARS[idx];
- var effectText=bd.v+"に溜まった"+ph.meta+"を、"+ph.short+"が静かに解体する。"+num+"拍の呼吸とともに"+ef.v+"が定着し、"+colorName+"の残光だけが視界の縁に残る。";
- document.getElementById("rx-code").textContent=code+" :: #"+checksum;
- document.getElementById("rx-dots").textContent=bits.map(function(b){return b===1?"●":"○"}).join("");
- document.getElementById("rx-svg").innerHTML=molSVG(bits,h);
- document.getElementById("rx-formula").textContent=formulaDisp;
- document.getElementById("rx-desc").textContent=desc;
- document.getElementById("rx-star").innerHTML="対応星：<span></span>";
- document.getElementById("rx-star").querySelector("span").textContent=star[0]+" — "+star[1];
- document.getElementById("rx-effect").textContent=effectText;
- document.getElementById("rx-hidden").textContent="副作用：第██位相を越えた先で、██████ が起きる。――この先の1行は、円環の内側でしか読めない。";
- /* 再観測プロトコル */
- var re="",key="c17h19-diagnosis",rec=null;
- try{rec=JSON.parse(localStorage.getItem(key)||"null")}catch(e){}
- if(rec&&rec.nameHash===h){
-  rec.count=(rec.count||1)+1;
-  if(rec.code===code){re="再観測を確認（第"+rec.count+"回）。あなたのコード ["+code+"] は変わらない。"}
-  else{re="表層位相の揺らぎを検知。だが基準核の初回刻印は ["+rec.code+"] に固定されている。"}
- }else{
-  rec={nameHash:h,code:code,count:1};
- }
- try{localStorage.setItem(key,JSON.stringify(rec))}catch(e){}
- document.getElementById("rx-re").textContent=re;
- lastText="MØRPHIA お薬診断 // 医療コード "+code+" :: #"+checksum+"｜"+formula+"｜対応星："+star[0]+"｜「副作用の続きは円環の内側で。」";
- var rx=document.getElementById("rx");
- rx.classList.remove("show");void rx.offsetWidth;rx.classList.add("show");
- rx.scrollIntoView({behavior:"smooth",block:"center"});
-});
-document.getElementById("rx-copy").addEventListener("click",function(){
- if(!lastText)return;
- var btn=this;
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(function(){btn.textContent="複写した"},function(){btn.textContent="複写に失敗"})}
-});
-})();
-</script>
-<script>
-(function(){
-"use strict";
-var cloth=document.getElementById("cloth"),ret=document.getElementById("cloth-return"),
-    cv=document.getElementById("cloth-canvas"),keyEl=document.getElementById("cloth-key"),
-    textEl=document.getElementById("cloth-text");
-if(!cloth||!cv||!cv.getContext)return;
-var ctx=cv.getContext("2d");
-if(!ctx)return;
-var KEY="c17h19-cloth-parted";
-function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-var light=false;try{light=localStorage.getItem(KEY)===today()}catch(e){}
-cloth.dataset.light=light?"1":"0";
-var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/* --- 布の状態。縁は剛体ではなく、高さ方向の点列がばねで波打つ。 --- */
-var N=64;
-var dispL=new Float64Array(N),velL=new Float64Array(N),
-    dispR=new Float64Array(N),velR=new Float64Array(N),prof=new Float64Array(N);
-var W=0,H=0,DPR=1,texL=null,texR=null,texW=0;
-var open=0,target=0,heavy=0,state="closed",raf=0,lastT=0,decayAt=0,openAt=0;
-var touchY=0.5,touchYS=0.5,asym=0,asymS=0;
-var dragging=false,startX=0,startOpen=0,lastX=0,lastMoveT=0,vel=0,downT=0;
-
-function clamp(v,a,b){return v<a?a:(v>b?b:v)}
-function smoothstep(a,b,v){var t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t)}
-function gauss(y,c,s){var d=(y-c)/s;return Math.exp(-0.5*d*d)}
-
-/* 布の質感テクスチャ。縦の寄せ皺の明暗と織り目。分けると横に圧縮され、皺が寄る。 */
-function makeTexture(mirror){
- var c=document.createElement("canvas");c.width=texW;c.height=Math.max(2,H);
- var g=c.getContext("2d");if(!g)return c;
- for(var x=0;x<texW;x++){
-  var u=(mirror?texW-1-x:x)/texW; /* 0=外側 1=継ぎ目側 */
-  var fold=Math.sin(u*44+1.9*Math.sin(u*12.7)+0.8*Math.sin(u*5.3));
-  var fold2=Math.sin(u*97+2.6*Math.sin(u*21));
-  var l=5.5+9.5*Math.pow(0.5+0.5*fold,2.2)+2.2*(0.5+0.5*fold2);
-  l+=13*Math.exp(-Math.pow((u-0.8)/0.17,2));      /* 継ぎ目寄りの艶 */
-  l*=0.55+0.45*smoothstep(0,0.55,u);              /* 外側は沈む */
-  l*=1-0.35*smoothstep(0.94,1,u);                 /* 縁は影に落ちる */
-  g.fillStyle="rgb("+Math.round(l*0.9)+","+Math.round(l*0.9)+","+Math.round(l*1.28+2)+")";
-  g.fillRect(x,0,1,c.height);
- }
- var vg=g.createLinearGradient(0,0,0,c.height);
- vg.addColorStop(0,"rgba(96,74,168,0.07)");
- vg.addColorStop(0.35,"rgba(0,0,0,0)");
- vg.addColorStop(1,"rgba(0,0,0,0.42)");
- g.fillStyle=vg;g.fillRect(0,0,texW,c.height);
- g.fillStyle="rgba(0,0,0,0.05)";
- for(var y=0;y<c.height;y+=3)g.fillRect(0,y,texW,1);
- g.fillStyle="rgba(255,255,255,0.016)";
- for(var x2=0;x2<texW;x2+=3)g.fillRect(x2,0,1,c.height);
- return c;
-}
-function resize(){
- W=window.innerWidth;H=window.innerHeight;
- DPR=Math.min(2,window.devicePixelRatio||1);
- cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
- texW=Math.ceil(W/2)+90;
- texL=makeTexture(false);texR=makeTexture(true);
-}
-function interp(disp,y){
- var p=clamp(y/H,0,1)*(N-1),i=Math.floor(p),f=p-i;
- if(i>=N-1)return disp[N-1];
- return disp[i]*(1-f)+disp[i+1]*f;
-}
-function drawHalf(tex,disp,left){
- var rowH=6;
- for(var y=0;y<H;y+=rowH){
-  var d=interp(disp,y+rowH/2);
-  var edge=left?W/2-d:W/2+d;
-  var x0=left?-34:edge, w=left?edge+34:(W+34)-edge;
-  if(w<=0.5)continue;
-  ctx.drawImage(tex,0,y,texW,rowH+1.5,x0,y,w,rowH+1.5);
- }
-}
-function edgePath(disp,left){
- ctx.beginPath();
- for(var i=0;i<N;i++){
-  var y=i/(N-1)*H, x=left?W/2-disp[i]:W/2+disp[i];
-  if(i===0)ctx.moveTo(x,y);
-  else{
-   var py=(i-1)/(N-1)*H, px=left?W/2-disp[i-1]:W/2+disp[i-1];
-   ctx.quadraticCurveTo(px,py,(px+x)/2,(py+y)/2);
-  }
- }
- ctx.lineTo(left?W/2-disp[N-1]:W/2+disp[N-1],H);
-}
-function draw(){
- ctx.setTransform(DPR,0,0,DPR,0,0);
- ctx.clearRect(0,0,W,H);
- /* 継ぎ目から漏れる紫の光 */
- if(open>0.004){
-  var r=Math.max(W,H)*0.58;
-  var glow=ctx.createRadialGradient(W/2,touchYS*H,0,W/2,touchYS*H,r);
-  glow.addColorStop(0,"rgba(166,120,255,"+(0.5*open).toFixed(3)+")");
-  glow.addColorStop(0.45,"rgba(61,139,255,"+(0.16*open).toFixed(3)+")");
-  glow.addColorStop(1,"rgba(0,0,0,0)");
-  ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
- }
- drawHalf(texL,dispL,true);
- drawHalf(texR,dispR,false);
- /* 縁の影と、紫のリムライト */
- var sides=[[dispL,true],[dispR,false]];
- for(var s=0;s<2;s++){
-  edgePath(sides[s][0],sides[s][1]);
-  ctx.strokeStyle="rgba(0,0,0,0.4)";ctx.lineWidth=20;ctx.stroke();
-  edgePath(sides[s][0],sides[s][1]);
-  ctx.strokeStyle="rgba(0,0,0,0.32)";ctx.lineWidth=7;ctx.stroke();
-  edgePath(sides[s][0],sides[s][1]);
-  ctx.strokeStyle="rgba(166,120,255,"+(0.08+0.34*open).toFixed(3)+")";ctx.lineWidth=1.4;ctx.stroke();
- }
- /* 閉じている時の継ぎ目の光。重くなると沈む。 */
- if(open<0.92){
-  var a=(1-open*0.85)*(0.85-heavy*0.55);
-  var sg=ctx.createLinearGradient(0,0,0,H);
-  sg.addColorStop(0,"rgba(61,139,255,0)");
-  sg.addColorStop(0.18,"rgba(61,139,255,"+a.toFixed(3)+")");
-  sg.addColorStop(0.5,"rgba(166,120,255,"+Math.min(1,a*1.08).toFixed(3)+")");
-  sg.addColorStop(0.82,"rgba(61,139,255,"+a.toFixed(3)+")");
-  sg.addColorStop(1,"rgba(61,139,255,0)");
-  ctx.save();
-  ctx.shadowColor="rgba(122,110,255,"+(0.55-heavy*0.35).toFixed(3)+")";
-  ctx.shadowBlur=7+open*30;
-  ctx.fillStyle=sg;
-  var sw=1+open*7;
-  ctx.fillRect(W/2-sw/2,0,sw,H);
-  ctx.restore();
- }
- if(heavy>0.01){ctx.fillStyle="rgba(0,0,0,"+(heavy*0.14).toFixed(3)+")";ctx.fillRect(0,0,W,H)}
- if(keyEl){
-  keyEl.style.opacity=clamp((open-0.55)*2.4,0,1).toFixed(3);
-  keyEl.style.transform="translate(-50%,-50%) scale("+(0.7+open*0.3).toFixed(3)+")";
- }
- if(textEl)textEl.style.opacity=clamp(0.9-open*1.6,0,0.9).toFixed(3);
- cloth.dataset.open=open.toFixed(3);
- cloth.dataset.state=state;
- cloth.dataset.heavy=heavy.toFixed(3);
- var mx=0;for(var i=0;i<N;i++){if(dispL[i]>mx)mx=dispL[i];if(dispR[i]>mx)mx=dispR[i]}
- cloth.dataset.edge=mx.toFixed(1);
-}
-function impulse(strength){
- for(var i=0;i<N;i++){
-  var g=gauss(i/(N-1),touchY,0.11);
-  velL[i]+=strength*g;velR[i]+=strength*g;
- }
-}
-function finish(){
- state="open";open=1;target=1;heavy=0;dragging=false;openAt=performance.now();
- cloth.classList.add("open");ret.classList.add("show");
- document.documentElement.classList.remove("cloth-locked");
- try{localStorage.setItem(KEY,today())}catch(e){}
-}
-var K=42,KC=90,C=7.2; /* 重い布。指に遅れてついてきて、離すと揺り戻す。 */
-function stepCloth(dt){
- touchYS+=(touchY-touchYS)*Math.min(1,dt*5.5);
- asymS+=(asym-asymS)*Math.min(1,dt*4);
- var full=smoothstep(0.72,1,open),maxDisp=W/2+56;
- for(var i=0;i<N;i++){
-  var y=i/(N-1);
-  var base=(0.16+0.84*gauss(y,touchYS,0.31))*(0.5+0.5*smoothstep(0,0.16,y));
-  prof[i]=base+(1-base)*full;
- }
- var sub=Math.max(1,Math.min(12,Math.ceil(dt/(1/240)))),h=dt/sub;
- for(var s=0;s<sub;s++){
-  for(var side=0;side<2;side++){
-   var disp=side?dispR:dispL,vl=side?velR:velL;
-   var f=1+(side?0.07:-0.07)*asymS;
-   for(var j=0;j<N;j++){
-    var t=maxDisp*open*prof[j]*f;
-    var avg=((j>0?disp[j-1]:disp[j])+(j<N-1?disp[j+1]:disp[j]))/2;
-    var a=K*(t-disp[j])+KC*(avg-disp[j])-C*vl[j];
-    vl[j]+=a*h;disp[j]+=vl[j]*h;
-    if(disp[j]<-7){disp[j]=-7;vl[j]=Math.max(0,vl[j])}
-    if(disp[j]>maxDisp+34){disp[j]=maxDisp+34;vl[j]=Math.min(0,vl[j])}
-   }
-  }
- }
-}
-function settled(){
- var mx=0,mv=0,mn=1e9;
- for(var i=0;i<N;i++){
-  mx=Math.max(mx,Math.abs(dispL[i]),Math.abs(dispR[i]));
-  mn=Math.min(mn,dispL[i],dispR[i]);
-  mv=Math.max(mv,Math.abs(velL[i]),Math.abs(velR[i]));
- }
- return {max:mx,min:mn,vel:mv};
-}
-function loop(t){
- raf=requestAnimationFrame(loop);
- var dtMs=Math.min(50,t-(lastT||t));lastT=t;
- var dt=dtMs/1000;
- if(state==="returning"){
-  open=Math.max(0,open-dtMs*0.00055);target=open;
- }else if(state!=="open"){
-  if(decayAt&&t>decayAt&&!dragging)target=0;
-  var rate=(light?0.0016:0.00038)*dtMs;
-  if(target<open&&decayAt&&!dragging)rate=0.00007*dtMs;
-  if(open<target)open=Math.min(target,open+rate);
-  else if(open>target)open=Math.max(target,open-rate);
-  if(open>=0.985)finish();
- }
- heavy=Math.max(0,heavy-dtMs*0.0022);
- if(!dragging)asym=0;
- stepCloth(dt);
- draw();
- var st=settled();
- if(state==="open"){
-  if((st.min>W/2+6&&st.vel<4)||t-openAt>2600){
-   cv.style.visibility="hidden";
-   cancelAnimationFrame(raf);raf=0;lastT=0;
-  }
-  return;
- }
- if(state==="returning"&&open<=0.001){
-  open=0;target=0;
-  if(st.max<2&&st.vel<3){state="closed";draw();cancelAnimationFrame(raf);raf=0;lastT=0}
-  return;
- }
- if(!dragging&&state!=="returning"&&Math.abs(open-target)<0.0005&&heavy<=0&&st.vel<2.5&&((open<=0.001&&st.max<2)||!(decayAt&&t<decayAt+4000))){
-  if(open<=0.001){open=0;state="closed";draw()}
-  cancelAnimationFrame(raf);raf=0;lastT=0;
- }
-}
-function kick(){if(!raf){lastT=0;raf=requestAnimationFrame(loop)}}
-cloth.addEventListener("pointerdown",function(e){
- if(state==="open")return;
- dragging=true;decayAt=0;startX=e.clientX;lastX=e.clientX;startOpen=open;vel=0;
- downT=performance.now();lastMoveT=downT;touchY=clamp(e.clientY/Math.max(1,H),0,1);
- state="parting";
- impulse(24); /* 触れた場所から布が応える */
- try{cloth.setPointerCapture(e.pointerId)}catch(err){}
- kick();e.preventDefault();
-});
-cloth.addEventListener("pointermove",function(e){
- if(!dragging)return;
- var now=performance.now(),dt=Math.max(1,now-lastMoveT);
- var inst=Math.abs(e.clientX-lastX)/dt;
- vel=vel*0.55+inst*0.45;lastX=e.clientX;lastMoveT=now;
- touchY=clamp(e.clientY/Math.max(1,H),0,1);
- asym=clamp((e.clientX-startX)/130,-1,1);
- var dx=Math.abs(e.clientX-startX);
- var dist=Math.max(180,window.innerWidth*0.42)*(light?0.45:1);
- var want=Math.min(1,startOpen+dx/dist);
- var threshold=light?2.4:0.95;
- if(vel>threshold){
-  /* 速い手は布に跳ね返される。布は重くなり、波だけが走る。 */
-  heavy=Math.min(1,heavy+0.35);
-  target=Math.min(target,open);
-  impulse(46);
- }else{
-  if(want>target)impulse(7);
-  target=Math.max(target,want);
- }
- kick();e.preventDefault();
-});
-function release(){
- if(!dragging)return;dragging=false;asym=0;
- if(open>=0.9||target>=0.985){target=1;kick();return}
- /* 途中で離せば、布はゆっくり戻る。優しい手の続きは受け付ける。 */
- decayAt=performance.now()+1600;kick();
-}
-cloth.addEventListener("pointerup",release);
-cloth.addEventListener("pointercancel",release);
-cloth.addEventListener("keydown",function(e){
- if(e.key!=="Enter"&&e.key!==" ")return;
- e.preventDefault();
- if(state==="open")return;
- state="parting";decayAt=0;target=1;touchY=0.5;kick();
-});
-if(reduced){
- cloth.addEventListener("click",function(){
-  if(state==="open")return;
-  var maxDisp=W/2+56;
-  for(var i=0;i<N;i++){dispL[i]=maxDisp;dispR[i]=maxDisp;velL[i]=0;velR[i]=0}
-  finish();draw();cv.style.visibility="hidden";
- });
-}
-ret.addEventListener("click",function(){
- if(state!=="open")return;
- state="returning";cloth.classList.remove("open");ret.classList.remove("show");
- cv.style.visibility="visible";
- document.documentElement.classList.add("cloth-locked");
- window.scrollTo(0,0);kick();
-});
-window.addEventListener("resize",function(){resize();if(!raf)draw()});
-document.addEventListener("visibilitychange",function(){
- if(document.hidden){if(raf){cancelAnimationFrame(raf);raf=0;lastT=0}}
- else if(state!=="open"||cv.style.visibility!=="hidden")kick();
-});
-document.documentElement.classList.add("cloth-locked");
-resize();draw();
-})();
-</script>
-<script>
-(function(){
-"use strict";
-/* 楽曲変換 v0.2 — 決定性変換処方。文法の内訳は開示しない。 */
-function norm(s){return (s||"").normalize("NFKC").trim().toLowerCase()}
-function fnv(str){var h=2166136261;var bytes=unescape(encodeURIComponent(str));for(var i=0;i<bytes.length;i++){h^=bytes.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
-var PH=["重い","軽い","熱い","冷たい","静か","騒がしい"],PHB=[0,1,1,0,0,1];
-var EF=["眠り","覚醒","鎮静","昂揚","忘却","集中"],EFB=[0,1,0,1,0,1];
-var BD=["頭","胸","背中","手","腹","脚"],BDB=[0,0,0,1,1,1];
-var CL=[["藍",0,"#2b3a8f"],["青",0,"#3d8bff"],["紫",0,"#a678ff"],["黒",0,"#101014"],["銀",0,"#c9ccd4"],["深緑",0,"#14532d"],["白",1,"#f5f5f0"],["金",1,"#d4af37"],["赤",1,"#c0392b"],["橙",1,"#e67e22"],["桃",1,"#f2a7bb"],["黄",1,"#e8d44d"]];
-var BPM={"眠り":[60,72],"鎮静":[72,84],"忘却":[66,90],"覚醒":[100,118],"集中":[92,100],"昂揚":[118,132]};
-var TIMBRE={"重い":"low-end saturated sub weight, dense pressure","軽い":"floating weightless pads, airy high shimmer","熱い":"distorted resonant heat, overdriven harmonics","冷たい":"crystalline frozen highs, glassy precision","静か":"reverb-drowned stillness, vast negative space","騒がしい":"dense granular particles, restless micro-motion"};
-var TIMBRE_JP={"重い":"低域飽和の重さ","軽い":"浮遊する無重力パッド","熱い":"歪み共鳴の熱","冷たい":"結晶質の冷たい高域","静か":"残響に沈む静けさ","騒がしい":"高密度の粒状運動"};
-var MINOR=["A minor","D minor","E minor","F minor","G minor","B minor"],MAJOR=["C major","G major","D major","A major","F major","E major"];
-var STRUCT={3:"三部循環構成（導入→核→回帰）",6:"六拍ループ構成（核を6拍で回す）",9:"九層漸増構成（静→核→頂点へ9段）"};
-var STRUCT_EN={3:"three-part cycle: intro, core, return",6:"six-beat loop architecture around the core motif",9:"nine-layer gradual build from silence to peak"};
-var sel={phase:-1,effect:-1,body:-1,num:-1,digit:-1,color:-1};
-function chips(id,items,key){
- var box=document.getElementById(id);
- items.forEach(function(v,i){
-  var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=String(v);
-  b.addEventListener("click",function(){sel[key]=i;var cs=box.children;for(var j=0;j<cs.length;j++)cs[j].classList.toggle("on",j===i)});
-  box.appendChild(b);
- });
-}
-chips("c-phase",PH,"phase");chips("c-effect",EF,"effect");chips("c-body",BD,"body");
-chips("c-num",[3,6,9],"num");chips("c-digit",[0,1,2,3,4,5,6,7,8,9],"digit");
-var sw=document.getElementById("c-color");
-CL.forEach(function(it,i){
- var b=document.createElement("button");b.type="button";b.className="sw";b.style.background=it[2];b.title=it[0];b.setAttribute("aria-label",it[0]);
- b.addEventListener("click",function(){sel.color=i;var cs=sw.children;for(var j=0;j<cs.length;j++)cs[j].classList.toggle("on",j===i)});
- sw.appendChild(b);
-});
-var lastText="";
-document.getElementById("c-go").addEventListener("click",function(){
- var err=document.getElementById("c-err");
- var title=document.getElementById("c-title").value;
- var core=document.getElementById("c-core").value.trim();
- if(!norm(title)){err.textContent="楽曲の名が置かれていない。";return}
- if(sel.phase<0||sel.effect<0||sel.body<0||sel.num<0||sel.digit<0||sel.color<0){err.textContent="座標が揃っていない。全てを置け。";return}
- err.textContent="";
- var h=fnv(norm(title));
- var ph=PH[sel.phase],ef=EF[sel.effect],bd=BD[sel.body],num=[3,6,9][sel.num],dig=sel.digit,cl=CL[sel.color];
- var bits=[h%2,PHB[sel.phase],EFB[sel.effect],BDB[sel.body],(num+dig)%2,cl[1]];
- var code=bits.join("");
- var checksum=("0"+(h%256).toString(16).toUpperCase()).slice(-2);
- var range=BPM[ef],bpm=range[0]+(h%(range[1]-range[0]+1));
- var key;
- if(cl[0]==="黒"||cl[0]==="銀"){key="無調ドローン基底"}
- else if(cl[1]===0){key=MINOR[h%6]}else{key=MAJOR[h%6]}
- var keyEn=(key==="無調ドローン基底")?"atonal drone foundation":key;
- var spec="BPM "+bpm+" ／ "+key+" ／ "+TIMBRE_JP[ph]+" ／ "+STRUCT[num]+" ／ 作用："+ef+"（"+bd+"へ）";
- var style="C17H19 conversion — keep the core motif exactly: "+(core||"the song's nucleus")+"\nStyle: "+TIMBRE[ph]+", "+bpm+" BPM, "+keyEn+", "+STRUCT_EN[num]+", cinematic dark gravity, precise minimal motion, maximum control\nEffect target: "+ef+" / body coordinate: "+bd+"\nMedical code: "+code+" :: #"+checksum;
- document.getElementById("cv-code").textContent=code+" :: #"+checksum;
- document.getElementById("cv-dots").textContent=bits.map(function(b){return b===1?"●":"○"}).join("");
- document.getElementById("cv-spec").textContent=spec;
- document.getElementById("cv-core-out").textContent=core?core:"（核の記述なし — 楽曲そのものから抽出する）";
- document.getElementById("cv-style").textContent=style;
- document.getElementById("cv-note").textContent="これは変換の型の開示まで。側鎖の組み替え文法そのものは、C17H19の内側にある。完全な変換は依頼で納品される。";
- lastText="C17H19 楽曲変換 // 医療コード "+code+" :: #"+checksum+"｜"+spec;
- var out=document.getElementById("cv-out");
- out.classList.remove("show");void out.offsetWidth;out.classList.add("show");
- out.scrollIntoView({behavior:"smooth",block:"center"});
-});
-document.getElementById("cv-copy").addEventListener("click",function(){
- if(!lastText)return;var btn=this;
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(function(){btn.textContent="複写した"},function(){btn.textContent="複写に失敗"})}
-});
-})();
-</script>
-<script>
-(function(){
-"use strict";
-/* 観測室 — 星と深淵。星の配置は固定シードで決定され、誰の端末でも同じ宇宙が開く。 */
-var cv=document.getElementById("space");if(!cv||!cv.getContext)return;
-var ctx=cv.getContext("2d");if(!ctx)return;
-var W=0,H=0,DPR=1,stars=[],raf=0,lastFrame=0,nebula=null;
-var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function build(){
- var rnd=mulberry32(369369);
- stars=[];
- var scale=(W*H>900000)?1:0.55;
- var layers=[{n:Math.round(170*scale),z:0.25,r:0.7},{n:Math.round(110*scale),z:0.55,r:1.1},{n:Math.round(55*scale),z:1.0,r:1.7}];
- for(var L=0;L<3;L++){
-  for(var i=0;i<layers[L].n;i++){
-   stars.push({x:rnd(),y:rnd()*1.6,z:layers[L].z,r:layers[L].r*(0.5+rnd()*0.9),tw:rnd()*Math.PI*2,ts:0.2+rnd()*0.7,hue:rnd()});
-  }
- }
- /* 星雲はリサイズ時に一度だけ焼く（毎フレームのグラデーション生成は重い） */
- nebula=document.createElement("canvas");nebula.width=Math.max(2,Math.round(W*DPR));nebula.height=Math.max(2,Math.round(H*DPR));
- var nctx=nebula.getContext("2d");nctx.setTransform(DPR,0,0,DPR,0,0);
- var neb=[[W*0.22,H*0.3,W*0.55,"166,120,255"],[W*0.82,H*0.62,W*0.5,"61,139,255"]];
- for(var n=0;n<2;n++){
-  var g=nctx.createRadialGradient(neb[n][0],neb[n][1],0,neb[n][0],neb[n][1],neb[n][2]);
-  g.addColorStop(0,"rgba("+neb[n][3]+",0.05)");g.addColorStop(1,"rgba(0,0,0,0)");
-  nctx.fillStyle=g;nctx.fillRect(0,0,W,H);
- }
-}
-function resize(){W=window.innerWidth;H=window.innerHeight;DPR=Math.min(1.25,window.devicePixelRatio||1);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);build()}
-function draw(t){
- ctx.setTransform(DPR,0,0,DPR,0,0);
- ctx.clearRect(0,0,W,H);
- var sy=window.scrollY||0;
- if(nebula)ctx.drawImage(nebula,0,-sy*0.02,W,H);
- for(var i=0;i<stars.length;i++){
-  var s=stars[i];
-  var y=((s.y*H - sy*s.z*0.35)%(H+40)+(H+40))%(H+40)-20;
-  var a=0.25+0.55*s.z;
-  if(!reduced)a*=0.75+0.25*Math.sin(s.tw+t*0.001*s.ts);
-  ctx.beginPath();
-  ctx.arc(s.x*W,y,s.r,0,Math.PI*2);
-  ctx.fillStyle=s.hue>0.86?"rgba(200,180,255,"+a.toFixed(3)+")":(s.hue>0.7?"rgba(170,205,255,"+a.toFixed(3)+")":"rgba(235,238,245,"+a.toFixed(3)+")");
-  ctx.fill();
- }
-}
-function loop(t){
- raf=requestAnimationFrame(loop);
- if(t-lastFrame<33)return; /* 30fps上限 — 端末の負荷を落とす */
- lastFrame=t;
- draw(t||0);
-}
-resize();
-if(reduced){draw(0)}else{raf=requestAnimationFrame(loop)}
-var rzT=0;
-window.addEventListener("resize",function(){clearTimeout(rzT);rzT=setTimeout(function(){resize();if(reduced)draw(0)},180)});
-document.addEventListener("visibilitychange",function(){
- if(document.hidden){if(raf){cancelAnimationFrame(raf);raf=0}}
- else if(!reduced&&!raf){raf=requestAnimationFrame(loop)}
-});
+  const c=document.getElementById('stars'),x=c.getContext('2d');let W,H,stars=[];
+  let seed=369369; function rnd(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}
+  const visits=parseInt(sessionStorage.getItem('w404v')||'0');sessionStorage.setItem('w404v',String(visits+1));
+  function build(){W=c.width=innerWidth;H=c.height=innerHeight;stars=[];const n=150+visits*23;
+    for(let i=0;i<n;i++)stars.push({x:rnd()*W,y:rnd()*H,r:rnd()*1.3+.2,p:rnd()*6.28});}
+  build();addEventListener('resize',build);
+  (function loop(t){x.clearRect(0,0,W,H);for(const s of stars){const a=.35+.65*Math.abs(Math.sin(t/1600+s.p));
+    x.globalAlpha=a;x.fillStyle='#cfc6ff';x.beginPath();x.arc(s.x,s.y,s.r,0,6.29);x.fill();}x.globalAlpha=1;requestAnimationFrame(loop);})(0);
+  // déjà vu drift: on return visits the room text differs slightly
+  if(visits>0){const d=document.getElementById('dejaText');
+    d.innerHTML='この部屋には来たことがある。紫の光、止まった時計、遠くの鈴。<br>初めてのはずなのに、全部知っている。<span class="diff">——だが、星が前より増えている。</span>';}
+  // the coordinate point
+  const floor=document.getElementById('floor'),btn=document.getElementById('coordBtn'),bell=document.getElementById('bell');
+  btn.addEventListener('click',()=>{const on=floor.classList.toggle('resolved');
+    btn.textContent=on?'座標を離れる':'観測座標に立つ';
+    if(on){bell.textContent='— 鈴が、遠くで鳴った —';setTimeout(()=>bell.textContent='',4200);}});
 })();
 </script>
 </body>
